@@ -607,6 +607,88 @@
     });
   }
 
+  /* ---------- 관리 기록 9:16 세로형 영상 모달 (무음 재생 · 자동 재생 없음) ----------
+     카드 클릭 시 #recordModal 을 열고 <video controls muted playsinline autoplay> 로 재생.
+     닫기(× · 배경 클릭 · ESC) 시 일시정지 + src 초기화. */
+  var recordModal = document.getElementById("recordModal");
+  var recordVideo = document.getElementById("record-modal-video");
+  var recordTitleEl = document.getElementById("record-modal-title");
+  var recordDescEl = document.getElementById("record-modal-desc");
+  var recordDialog = recordModal ? recordModal.querySelector(".record-modal-dialog") : null;
+  var recordTrigger = null;
+
+  function openRecordModal(btn) {
+    if (!recordModal || !recordVideo || !btn) return;
+    var src = btn.getAttribute("data-record-src");
+    if (!src) return;
+    recordTrigger = btn;
+    if (recordTitleEl) recordTitleEl.textContent = btn.getAttribute("data-record-title") || "관리 기록";
+    if (recordDescEl) recordDescEl.textContent = btn.getAttribute("data-record-desc") || "";
+
+    recordVideo.pause();
+    recordVideo.setAttribute("poster", btn.getAttribute("data-record-poster") || "");
+    recordVideo.src = src;
+    recordVideo.muted = true;
+
+    recordModal.hidden = false;
+    document.body.classList.add("modal-open");
+    if (recordDialog) recordDialog.focus();
+
+    var playPromise = recordVideo.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function () { /* 브라우저가 막으면 컨트롤 재생 버튼으로 재생 */ });
+    }
+  }
+
+  function closeRecordModal() {
+    if (!recordModal || recordModal.hidden) return;
+    if (recordVideo) {
+      recordVideo.pause();
+      recordVideo.removeAttribute("src");
+      recordVideo.removeAttribute("poster");
+      recordVideo.load();
+    }
+    recordModal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (recordTrigger && typeof recordTrigger.focus === "function") recordTrigger.focus();
+  }
+
+  if (recordModal) {
+    document.querySelectorAll("[data-record-src]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openRecordModal(btn);
+      });
+    });
+
+    recordModal.querySelectorAll("[data-record-close]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        closeRecordModal();
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (recordModal.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeRecordModal();
+        return;
+      }
+      if (e.key === "Tab" && recordDialog) {
+        var focusables = recordDialog.querySelectorAll('a[href], button:not([disabled]), video[controls]');
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === recordDialog)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
   /* ---------- 이미지 로드 실패 시(오프라인 미리보기 등) 조용히 숨김 ---------- */
   document.querySelectorAll("img[data-fallback-hide]").forEach(function (img) {
     img.addEventListener("error", function () {

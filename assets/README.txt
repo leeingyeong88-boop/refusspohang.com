@@ -13,6 +13,11 @@
                callus-01..06.jpg   발바닥 각질「발각질 관리」(1000 × 477 · 사진 영역만 크롭)
                insole-01..02.jpg   맞춤 인솔 (제작 과정 · 적용 전후 안내 · 1000 × 1000)
   media/       유튜브·블로그 카드 썸네일 4장 (정사각형 1080 × 1080 · yt-01, yt-02, blog-01, blog-02)
+  records/     실제 고객 관리 기록 9:16 영상 3편 + 커버 포스터 3장
+               case-01.mp4 / case-01-poster.jpg  두꺼워진 발톱 · 7회 관리 과정 · 총 7회 관리 · 약 6개월 소요
+               case-02.mp4 / case-02-poster.jpg  변형·두꺼운 발톱 · 9회 관리 과정 · 총 9회 관리 · 약 8개월 소요
+               case-03.mp4 / case-03-poster.jpg  장기 관리 기록 · 11회 관리 과정 · 총 11회 관리 · 약 10개월 소요
+               (영상 540 × 960 · H.264 · 오디오 제거 무음 · faststart · 메타데이터 제거 / 포스터 540 × 960 JPEG q88)
   shop/        매장 소개 · 관리 시스템 카드 사진 7장 (1000 × 1000 JPEG q82)
                system.jpg process.jpg consult.jpg equipment.jpg
                hygiene.jpg private.jpg parents.jpg
