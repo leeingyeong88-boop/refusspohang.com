@@ -1,8 +1,11 @@
 레푸스 포항시청점 홈페이지 — 이미지 · 영상 파일 폴더
 =====================================================
 
-  hero.jpg     히어로 슬라이드 1번 대표 사진 (차콜 배경 두 관리사 프로필 · 1200 × 1200 JPEG q84)
+  hero-01..04.jpg  히어로 풀블리드 슬라이드 4장 (초광각 실제 매장 사진 · 1800 × 750 JPEG q84)
+                   hero-01 관리 진행 중 / hero-02 관리실 복도 / hero-03 케어 의자·집진기 / hero-04 MELAG 멸균기
+  hero.jpg     이전 대표 사진 (차콜 배경 두 관리사 프로필 · 1200 × 1200 JPEG q84 · 히어로에서는 미사용)
   intro.mp4    매장 소개 영상 (58초 · 540 × 960 · H.264/AAC · 약 3.7MB)
+  intro-poster.jpg  영상 썸네일 — intro.mp4 10초 지점 프레임 (540 × 960 JPEG)
   cases/       실제 관리 전·후 사례 사진 20장 (1000 × 1000 JPEG q82)
                ingrown-01..08.jpg  내성발톱「파고드는 발톱 관리」
                scaling-01..06.jpg  발톱 스케일링「두꺼워진 발톱 관리」
@@ -10,7 +13,6 @@
   shop/        매장 소개 · 관리 시스템 카드 사진 7장 (1000 × 1000 JPEG q82)
                system.jpg process.jpg consult.jpg equipment.jpg
                hygiene.jpg private.jpg parents.jpg
-               (히어로 슬라이드 2~4번: private.jpg / hygiene.jpg / parents.jpg)
 
 안내
 - 설정된 사진·영상은 모두 사용자 제공 원본을 리사이즈(최대 1000px, JPEG q82)만 해서 넣었습니다.

@@ -230,7 +230,7 @@ h2 {
 .hero-inner {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(420px, 0.78fr);
-  min-height: 640px;
+  min-height: clamp(580px, 44.4vw, 800px);
   width: 100%;
 }
 .hero-copy {
@@ -252,6 +252,7 @@ h2 {
 }
 .hero h1 .h1-line { display: block; }
 .hero h1 .h1-br-sm { display: none; }
+.hero-sub-br-sm { display: none; }
 .hero h1 .dot { color: var(--red); }
 .hero-sub {
   font-size: clamp(16px, 1.6vw, 19.5px);
@@ -265,14 +266,17 @@ h2 {
   gap: 12px;
 }
 
+/* 데스크톱: 초광각 매장 사진 4장을 히어로 전체 배경으로 풀블리드(full-bleed) */
 .hero-visual {
-  position: relative;
-  min-height: 640px;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  min-height: 0;
   overflow: hidden;
   background: linear-gradient(160deg, #F4ECDF 0%, #EADFCE 100%);
 }
 
-/* 히어로 슬라이드쇼 (4장 · 크로스페이드 0.9s) */
+/* 히어로 슬라이드쇼 (4장 · 크로스페이드 0.85s) */
 .hero-slides {
   position: absolute;
   inset: 0;
@@ -282,12 +286,16 @@ h2 {
   inset: 0;
   z-index: 0;
   opacity: 0;
-  transition: opacity 0.9s ease;
+  transition: opacity 0.85s ease;
   pointer-events: none;
 }
 .hero-slide.is-active {
   z-index: 1;
   opacity: 1;
+}
+/* 나가는 슬라이드는 새 슬라이드가 다 덮인 뒤(0.85s) 서서히 사라져 크로스페이드 중 배경이 비치지 않게 */
+.hero-slide:not(.is-active) {
+  transition: opacity 0.85s ease 0.85s;
 }
 .hero-slide img {
   position: absolute;
@@ -295,26 +303,16 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 20%;
+  object-position: 50% 50%;
 }
-/* 1번: 두 관리사 프로필 — 얼굴·상반신이 프레임 안에 오도록 */
-.hero-slide[data-slide="0"] img { object-position: 50% 18%; }
-/* 2번: 프라이빗 관리실 — 상단 제목이 잘리지 않게 */
-.hero-slide[data-slide="1"] img { object-position: 50% 26%; }
-/* 3번: 위생 시스템 — 상단 제목과 MELAG 장비가 모두 보이게 */
-.hero-slide[data-slide="2"] img { object-position: 50% 20%; }
-/* 4번: 어르신 · 부모님 발 관리 — 상단 제목이 잘리지 않게 */
-.hero-slide[data-slide="3"] img { object-position: 50% 24%; }
-
-/* 1번 차콜 배경 프로필 사진: 위·왼쪽 가장자리를 크림으로 부드럽게 녹임 */
-.hero-slide[data-slide="0"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(251, 245, 238, 0.82) 0%, rgba(251, 245, 238, 0) 12%);
-}
+/* 1번: 관리 진행 중 — 관리사 · 발 · 조명이 오른쪽에 모두 들어오게 */
+.hero-slide[data-slide="0"] img { object-position: 72% 45%; }
+/* 2번: 관리실 1·2·3 복도 — 관리실 문과 카트가 보이게 */
+.hero-slide[data-slide="1"] img { object-position: 70% 45%; }
+/* 3번: 1:1 케어 의자 · 집진기 — 의자와 장비가 가운데 오게 */
+.hero-slide[data-slide="2"] img { object-position: 70% 45%; }
+/* 4번: MELAG 고온 멸균기 — 장비와 장갑 낀 손이 보이게 */
+.hero-slide[data-slide="3"] img { object-position: 68% 45%; }
 
 .hero-visual::before,
 .hero-visual::after {
@@ -324,20 +322,13 @@ h2 {
   z-index: 2;
   pointer-events: none;
 }
+/* 왼쪽 글자 가독성용 얇은 크림 베일 (사진 왼쪽 흐림 여백 위에 자연스럽게) */
 .hero-visual::before {
-  background: linear-gradient(90deg, var(--cream) 0%, rgba(251, 245, 238, 0.78) 6%, rgba(251, 245, 238, 0) 24%);
+  background: linear-gradient(90deg, var(--cream) 0%, rgba(251, 245, 238, 0.96) 34%, rgba(251, 245, 238, 0.88) 46%, rgba(251, 245, 238, 0.42) 57%, rgba(251, 245, 238, 0) 68%);
 }
+/* 아래쪽은 요약 바(흰색)와 이어지도록 아주 얇게만 크림으로 녹임 */
 .hero-visual::after {
-  background: linear-gradient(180deg, rgba(251, 245, 238, 0) 58%, var(--cream) 100%);
-}
-/* 카드형 사진(2·3·4번)은 왼쪽 블렌드를 얇게 해 사진 속 문구가 가려지지 않게 */
-.hero-visual[data-active="1"]::before,
-.hero-visual[data-active="2"]::before,
-.hero-visual[data-active="3"]::before {
-  background: linear-gradient(90deg, rgba(251, 245, 238, 0.92) 0%, rgba(251, 245, 238, 0.5) 5%, rgba(251, 245, 238, 0) 18%);
-}
-.hero-visual[data-active="2"]::after {
-  background: linear-gradient(180deg, rgba(251, 245, 238, 0) 48%, var(--cream) 100%);
+  background: linear-gradient(180deg, rgba(251, 245, 238, 0) 86%, var(--cream) 100%);
 }
 
 /* 점 인디케이터 (현재 점 = 크림슨 필) */
@@ -1471,29 +1462,24 @@ button:focus-visible {
   .hero-actions .btn { padding: 14px 22px; font-size: 15.5px; }
 
   .hero-visual {
+    position: relative;
+    inset: auto;
+    z-index: auto;
     min-height: 0;
     height: min(104vw, 440px);
     margin-top: -6px;
   }
-  .hero-slide img,
-  .hero-slide[data-slide="0"] img,
-  .hero-slide[data-slide="1"] img,
-  .hero-slide[data-slide="2"] img,
-  .hero-slide[data-slide="3"] img { object-position: 50% 14%; }
-  .hero-slide[data-slide="0"]::before {
-    background: linear-gradient(180deg, rgba(251, 245, 238, 0.92) 0%, rgba(251, 245, 238, 0) 12%);
-  }
+  /* 모바일: 사진 주인공(관리사 손·관리실·체어·MELAG)이 잘리지 않게 사진별 가로 위치 조정 */
+  .hero-slide img { object-position: 50% 50%; }
+  .hero-slide[data-slide="0"] img { object-position: 82% 50%; }
+  .hero-slide[data-slide="1"] img { object-position: 70% 50%; }
+  .hero-slide[data-slide="2"] img { object-position: 72% 50%; }
+  .hero-slide[data-slide="3"] img { object-position: 66% 50%; }
   .hero-visual::before {
     background: linear-gradient(180deg, var(--cream) 0%, rgba(251, 245, 238, 0.86) 12%, rgba(251, 245, 238, 0) 48%);
   }
-  .hero-visual[data-active="1"]::before,
-  .hero-visual[data-active="2"]::before,
-  .hero-visual[data-active="3"]::before {
-    background: linear-gradient(180deg, var(--cream) 0%, rgba(251, 245, 238, 0.8) 5%, rgba(251, 245, 238, 0) 19%);
-  }
-  .hero-visual::after,
-  .hero-visual[data-active="2"]::after {
-    background: linear-gradient(180deg, rgba(251, 245, 238, 0) 74%, #fff 100%);
+  .hero-visual::after {
+    background: linear-gradient(180deg, rgba(251, 245, 238, 0) 76%, #fff 100%);
   }
   .hero-dots {
     right: 10px;
@@ -1628,6 +1614,10 @@ button:focus-visible {
 
 @media (max-width: 600px) {
   .hero h1 .h1-br-sm { display: inline; }
+}
+
+@media (max-width: 460px) {
+  .hero-sub-br-sm { display: inline; }
 }
 
 @media (max-width: 380px) {

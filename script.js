@@ -402,7 +402,7 @@
     });
   }
 
-  /* ---------- 히어로 슬라이드쇼 (4.2초 자동 크로스페이드 · 점 인디케이터 · 호버/포커스 일시정지) ----------
+  /* ---------- 히어로 슬라이드쇼 (3초 자동 크로스페이드 0.85s · 점 인디케이터 · 호버/포커스 일시정지) ----------
      prefers-reduced-motion: reduce 환경에서는 자동 전환을 끄고 점으로만 수동 전환합니다. */
   var heroSlidesEl = document.querySelector("[data-hero-slides]");
   var heroVisual = heroSlidesEl ? heroSlidesEl.closest(".hero-visual") : null;
@@ -410,7 +410,7 @@
   if (heroSlidesEl && heroVisual) {
     var heroSlides = Array.prototype.slice.call(heroSlidesEl.querySelectorAll(".hero-slide"));
     var heroDots = Array.prototype.slice.call(heroVisual.querySelectorAll(".hero-dot"));
-    var heroInterval = parseInt(heroSlidesEl.getAttribute("data-interval"), 10) || 4200;
+    var heroInterval = parseInt(heroSlidesEl.getAttribute("data-interval"), 10) || 3000;
     var heroIndex = 0;
     var heroTimer = null;
     var heroHovered = false;
