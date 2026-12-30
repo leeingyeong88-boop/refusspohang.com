@@ -1,4 +1,4 @@
-/* 레푸스 포항시청점 — 메뉴 패널 · 아코디언(관리 메뉴 / FAQ) · 관리 전·후 사례 갤러리 모달 · 매장 사진 라이트박스 */
+/* 레푸스 포항시청점 — 메뉴 패널 · 아코디언(관리 메뉴 / FAQ) · 관리 전·후 사례 갤러리 모달 · 매장 사진 라이트박스 · 유튜브 lazy-embed */
 (function () {
   "use strict";
 
@@ -497,6 +497,29 @@
     showHeroSlide(0);
     startHeroTimer();
   }
+
+  /* ---------- 유튜브 영상 lazy-embed (썸네일 클릭 시에만 youtube-nocookie iframe 로드) ---------- */
+  document.querySelectorAll("[data-video-embed]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-video-embed");
+      var card = btn.closest(".media-card");
+      var frame = card ? card.querySelector(".media-frame") : null;
+      if (!id || !frame) return;
+      var label = btn.getAttribute("aria-label") || "유튜브 영상";
+      var title = label.replace(/^영상 재생:\s*/, "");
+      var iframe = document.createElement("iframe");
+      iframe.className = "media-iframe";
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+      iframe.title = title;
+      iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      iframe.setAttribute("allowfullscreen", "");
+      iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      frame.innerHTML = "";
+      frame.appendChild(iframe);
+      frame.classList.add("is-playing");
+      if (typeof iframe.focus === "function") iframe.focus();
+    });
+  });
 
   /* ---------- 이미지 로드 실패 시(오프라인 미리보기 등) 조용히 숨김 ---------- */
   document.querySelectorAll("img[data-fallback-hide]").forEach(function (img) {
