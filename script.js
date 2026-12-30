@@ -1,4 +1,4 @@
-/* 레푸스 포항시청점 — 메뉴 패널 · 아코디언(관리 메뉴 / FAQ) · 관리 전·후 사례 갤러리 모달 · 매장 사진 라이트박스 · 유튜브 lazy-embed */
+/* 레푸스 포항시청점 — 메뉴 패널 · FAQ 아코디언 · 관리 전·후 사례 갤러리 모달 · 매장 사진 라이트박스 · 유튜브 16:9 재생 모달 */
 (function () {
   "use strict";
 
@@ -35,9 +35,14 @@
         menuBtn.focus();
       }
     });
+
+    /* PC 폭으로 넓어지면 열려 있던 드로어를 닫음 */
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 820 && !menuPanel.hidden) setMenu(false);
+    });
   }
 
-  /* ---------- 아코디언 (관리 메뉴 가격 · FAQ) ---------- */
+  /* ---------- 아코디언 (FAQ) ---------- */
   function toggleAccordion(btn) {
     var panelId = btn.getAttribute("aria-controls");
     var panel = panelId ? document.getElementById(panelId) : null;
@@ -47,7 +52,7 @@
     panel.hidden = !willOpen;
   }
 
-  document.querySelectorAll(".acc-btn, .faq-btn").forEach(function (btn) {
+  document.querySelectorAll(".faq-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       toggleAccordion(btn);
     });
@@ -498,28 +503,80 @@
     startHeroTimer();
   }
 
-  /* ---------- 유튜브 영상 lazy-embed (썸네일 클릭 시에만 youtube-nocookie iframe 로드) ---------- */
-  document.querySelectorAll("[data-video-embed]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-video-embed");
-      var card = btn.closest(".media-card");
-      var frame = card ? card.querySelector(".media-frame") : null;
-      if (!id || !frame) return;
-      var label = btn.getAttribute("aria-label") || "유튜브 영상";
-      var title = label.replace(/^영상 재생:\s*/, "");
-      var iframe = document.createElement("iframe");
-      iframe.className = "media-iframe";
-      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
-      iframe.title = title;
-      iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-      iframe.setAttribute("allowfullscreen", "");
-      iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-      frame.innerHTML = "";
-      frame.appendChild(iframe);
-      frame.classList.add("is-playing");
-      if (typeof iframe.focus === "function") iframe.focus();
+  /* ---------- 유튜브 16:9 팝업 재생 모달 ----------
+     썸네일 클릭 시 #videoModal(16:9)에서 youtube-nocookie iframe 재생.
+     닫기(× · 배경 클릭 · ESC) 시 iframe 을 즉시 비워 소리를 정지합니다. */
+  var videoModal = document.getElementById("videoModal");
+  var videoFrame = document.getElementById("video-modal-frame");
+  var videoTitleEl = document.getElementById("video-modal-title");
+  var videoDialog = videoModal ? videoModal.querySelector(".video-modal-dialog") : null;
+  var videoTrigger = null;
+
+  function openVideoModal(id, title, trigger) {
+    if (!videoModal || !videoFrame || !id) return;
+    videoTrigger = trigger || document.activeElement;
+    var label = title || "유튜브 영상";
+    if (videoTitleEl) videoTitleEl.textContent = label;
+
+    var iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+    iframe.title = label;
+    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    videoFrame.innerHTML = "";
+    videoFrame.appendChild(iframe);
+
+    videoModal.hidden = false;
+    document.body.classList.add("modal-open");
+    if (videoDialog) videoDialog.focus();
+  }
+
+  function closeVideoModal() {
+    if (!videoModal || videoModal.hidden) return;
+    videoModal.hidden = true;
+    if (videoFrame) videoFrame.innerHTML = ""; /* iframe 을 비워 소리를 즉시 멈춤 */
+    document.body.classList.remove("modal-open");
+    if (videoTrigger && typeof videoTrigger.focus === "function") videoTrigger.focus();
+  }
+
+  if (videoModal) {
+    document.querySelectorAll("[data-video-embed]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-video-embed");
+        var title = btn.getAttribute("data-video-title") || (btn.getAttribute("aria-label") || "").replace(/^영상 재생:\s*/, "");
+        openVideoModal(id, title, btn);
+      });
     });
-  });
+
+    videoModal.querySelectorAll("[data-video-close]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        closeVideoModal();
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (videoModal.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeVideoModal();
+        return;
+      }
+      if (e.key === "Tab" && videoDialog) {
+        var focusables = videoDialog.querySelectorAll('a[href], button:not([disabled]), iframe');
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === videoDialog)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
 
   /* ---------- 이미지 로드 실패 시(오프라인 미리보기 등) 조용히 숨김 ---------- */
   document.querySelectorAll("img[data-fallback-hide]").forEach(function (img) {
