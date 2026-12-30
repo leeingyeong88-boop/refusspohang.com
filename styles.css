@@ -1448,7 +1448,7 @@ button:focus-visible {
     min-height: 0;
   }
   .hero-copy {
-    padding: 40px 24px 4px;
+    padding: 40px 24px 20px;
     display: block;
   }
   .hero .eyebrow { font-size: 14px; }
@@ -1467,7 +1467,7 @@ button:focus-visible {
     z-index: auto;
     min-height: 0;
     height: min(104vw, 440px);
-    margin-top: -6px;
+    margin-top: 0;
   }
   /* 모바일: 사진 주인공(관리사 손·관리실·체어·MELAG)이 잘리지 않게 사진별 가로 위치 조정 */
   .hero-slide img { object-position: 50% 50%; }
