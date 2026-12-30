@@ -58,6 +58,29 @@
     });
   });
 
+  /* ---------- 매장 사진 더 보기 / 접기 (기본 3장 + 추가 4장) ---------- */
+  var aboutMoreBtn = document.getElementById("about-more-btn");
+  var aboutExtras = document.querySelectorAll(".about-card-extra");
+
+  if (aboutMoreBtn && aboutExtras.length) {
+    aboutMoreBtn.addEventListener("click", function () {
+      var open = aboutMoreBtn.getAttribute("aria-expanded") !== "true";
+      aboutMoreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      aboutExtras.forEach(function (card) {
+        if (open) {
+          card.hidden = false;
+          card.classList.remove("is-revealed");
+          void card.offsetWidth; /* 슬라이드-인 애니메이션을 다시 재생 */
+          card.classList.add("is-revealed");
+        } else {
+          card.hidden = true;
+          card.classList.remove("is-revealed");
+        }
+      });
+      aboutMoreBtn.textContent = open ? "매장 사진 접기" : "매장 사진 더 보기 (" + aboutExtras.length + "장)";
+    });
+  }
+
   /* ---------- 관리 전·후 사례 갤러리 모달 ----------
      실제 사례 사진: assets/cases/{ingrown|scaling|callus|insole}-{01..}.jpg (count 장)
      count가 0인 카테고리는 자리표시 카드(ba-compare)를 보여주고,
@@ -91,6 +114,7 @@
 
   var photoModal = document.getElementById("photo-modal");
   var photoDialog = photoModal ? photoModal.querySelector(".photo-modal-dialog") : null;
+  var photoEyebrow = photoModal ? document.getElementById("photo-modal-eyebrow") : null;
   var photoTitle = photoModal ? document.getElementById("photo-modal-title") : null;
   var photoDesc = photoModal ? document.getElementById("photo-modal-desc") : null;
   var photoTrigger = null;
@@ -122,7 +146,8 @@
 
     if (caseImg) {
       caseImg.src = caseSrc(key, i);
-      caseImg.alt = menu.title + " 관리 전·후 사진 " + (i + 1) + " / " + total;
+      var altLabel = key === "insole" ? "맞춤 인솔 제작 과정 및 사례 사진" : menu.title + " 관리 전·후 사진";
+      caseImg.alt = altLabel + " " + (i + 1) + " / " + total;
     }
     if (caseIndexEl) caseIndexEl.textContent = String(i + 1);
     if (caseTotalEl) caseTotalEl.textContent = String(total);
@@ -193,9 +218,13 @@
     var menu = PHOTO_MENUS[key];
     if (!menu || !photoModal) return;
     photoTrigger = trigger || document.activeElement;
+    var isInsole = key === "insole";
 
-    if (photoTitle) photoTitle.textContent = menu.title;
+    /* 맞춤 인솔은 관리 전·후가 아닌 제작 과정·사례 모달로 보여줍니다 */
+    if (photoEyebrow) photoEyebrow.textContent = isInsole ? "맞춤 인솔" : "관리 전 · 관리 후";
+    if (photoTitle) photoTitle.textContent = isInsole ? "제작 과정 및 사례" : menu.title;
     if (photoDesc) photoDesc.textContent = menu.desc;
+    if (caseGallery) caseGallery.classList.toggle("is-insole", isInsole);
 
     if (menu.count > 0 && caseGallery) {
       caseState.key = key;
