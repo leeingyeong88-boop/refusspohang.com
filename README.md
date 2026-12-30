@@ -143,9 +143,10 @@ python3 -m http.server 8000
 | 내성발톱 (「파고드는 발톱 관리」 버건디 헤더) | `ingrown` | `assets/cases/ingrown-01.jpg` ~ `ingrown-08.jpg` | 8장 |
 | 발톱 스케일링 (「두꺼워진 발톱 관리」 차콜 헤더) | `scaling` | `assets/cases/scaling-01.jpg` ~ `scaling-06.jpg` | 6장 |
 | 발바닥 각질 (「발각질 관리」 크림 헤더) | `callus` | `assets/cases/callus-01.jpg` ~ `callus-06.jpg` | 6장 |
-| 맞춤 인솔 (사진 없음 → 자리표시) | `insole` | `assets/ba-insole-before.jpg` / `assets/ba-insole-after.jpg` (넣으면 자동 표시) | — |
+| 맞춤 인솔 | `insole` | `assets/cases/insole-01.jpg` ~ `insole-02.jpg` | 2장 |
 
-- 원본은 사용자 제공 1402×1402 JPEG 20장을 1000×1000 JPEG q82로 리사이즈만 했습니다(내용 편집 없음).
+- 원본은 사용자 제공 1402×1402 JPEG 20장 + 맞춤 인솔 1254×1254 JPEG 2장(2026-12-30 추가)을 1000×1000 JPEG q82로 리사이즈만 했습니다(내용 편집 없음).
+- `insole-02.jpg`에는 사용자께 사전 안내한 대로 원본 문구(`족저근막염`, `통증` 등)가 그대로 들어 있습니다(코드 HTML/JS/CSS 금지어는 0건 유지).
 - 장수를 바꾸려면 `script.js`의 `PHOTO_MENUS[카테고리].count`를 고치면 됩니다(카드 버튼 문구는 `관리사진 보러가기`로 통일되어 장수 표기는 없습니다).
 - 고객 동의를 받은 사진만 사용합니다.
 

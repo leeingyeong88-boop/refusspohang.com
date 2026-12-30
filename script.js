@@ -54,9 +54,9 @@
   });
 
   /* ---------- 관리 전·후 사례 갤러리 모달 ----------
-     실제 사례 사진: assets/cases/{ingrown|scaling|callus}-{01..}.jpg (count 장)
-     맞춤 인솔(insole)은 사진이 준비되기 전까지 자리표시 카드(ba-compare)를 보여주고,
-     assets/ba-insole-before.jpg / assets/ba-insole-after.jpg 파일이 들어오면 자동 표시됩니다. */
+     실제 사례 사진: assets/cases/{ingrown|scaling|callus|insole}-{01..}.jpg (count 장)
+     count가 0인 카테고리는 자리표시 카드(ba-compare)를 보여주고,
+     assets/ba-{카테고리}-before.jpg / -after.jpg 파일이 들어오면 자동 표시됩니다. */
   var PHOTO_MENUS = {
     ingrown: {
       title: "내성발톱",
@@ -78,9 +78,9 @@
     },
     insole: {
       title: "맞춤 인솔",
-      desc: "발 모양을 본떠 수작업으로 제작한 맞춤 인솔의 전·후 모습입니다.",
+      desc: "발 모양을 본떠 수작업으로 제작한 맞춤 인솔의 제작 과정과 적용 후 변화를 확인해 보세요.",
       file: "ba-insole",
-      count: 0
+      count: 2
     }
   };
 
