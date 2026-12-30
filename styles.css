@@ -1472,9 +1472,13 @@ a.media-card:focus-visible {
 
 .media-frame {
   position: relative;
+  aspect-ratio: 1 / 1;
+  background: #FAF5EE;
+  overflow: hidden;
+}
+.media-frame.is-playing {
   aspect-ratio: 16 / 9;
   background: #1A1918;
-  overflow: hidden;
 }
 .media-thumb {
   position: absolute;
@@ -1507,7 +1511,7 @@ a.media-card:focus-visible .media-photo { transform: scale(1.03); }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(26, 25, 24, 0) 55%, rgba(26, 25, 24, 0.22) 100%);
+  background: none;
   pointer-events: none;
 }
 .media-play {
