@@ -4278,12 +4278,12 @@ button:focus-visible {
     height: min(104vw, 440px);
     margin-top: 0;
   }
-  /* 모바일: 사진이 세로로 꽉 차게 보이므로 가로 가운데 정렬 (4번 단체 사진은 머리 잘림 방지를 위해 상단 정렬) */
-  .hero-slide img { object-position: 50% 50%; }
-  .hero-slide[data-slide="0"] img { object-position: 50% 50%; }
-  .hero-slide[data-slide="1"] img { object-position: 50% 50%; }
-  .hero-slide[data-slide="2"] img { object-position: 50% 50%; }
-  .hero-slide[data-slide="3"] img { object-position: 50% 50%; }
+  /* 모바일: 포항 히어로 사진 4장이 왼쪽 여백(PC 텍스트 영역)이 넓어 주 피사체가 있는 오른쪽으로 정렬 */
+  .hero-slide img { object-position: 75% 50%; }
+  .hero-slide[data-slide="0"] img { object-position: 82% 50%; }
+  .hero-slide[data-slide="1"] img { object-position: 70% 50%; }
+  .hero-slide[data-slide="2"] img { object-position: 72% 50%; }
+  .hero-slide[data-slide="3"] img { object-position: 62% 50%; }
   .hero-visual::before {
     background: linear-gradient(180deg, var(--cream) 0%, rgba(251, 245, 238, 0.72) 6%, rgba(251, 245, 238, 0) 18%);
   }
