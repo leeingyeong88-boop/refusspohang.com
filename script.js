@@ -177,7 +177,7 @@
             desc: "접착제 없이 양쪽 발톱 끝에 와이어를 걸어 당겨 주는 가장 강한 지지력의 맞춤 관리. 심하게 말리거나 두꺼운 발톱에 주로 안내해요."
           }
         ],
-        noteStrong: "모든 교정기는 고객님 발 상태에 맞춰서 들어갑니다.",
+        noteStrong: "관리 제품은 고객님 발톱 상태에 맞춰 안내해 드립니다.",
         note: "발톱의 말림 정도와 눌리는 부위를 확인한 후 적합한 관리 방법을 안내합니다. 관리 방법에 따라 비용과 재방문 주기가 달라질 수 있습니다."
       }
     },
@@ -360,13 +360,6 @@
         rating: 5,
         visit: "6번째 방문",
         tags: ["맞춤 케어를 잘해줘요", "관리 효과가 좋아요", "친절해요"]
-      },
-      {
-        text: "무좀이심해서 가서 스케일링받고관리잘해보려구요! 꼼꼼히 케어해주십니다 한결발이깨끗해보이네요",
-        date: "2025.05",
-        rating: null,
-        visit: "1번째 방문",
-        tags: ["관리 효과가 좋아요", "맞춤 케어를 잘해줘요", "상담이 자세해요"]
       }
     ],
     callus: [
@@ -699,9 +692,9 @@
       var empty = document.createElement("div");
       empty.className = "mv-empty";
       var et = document.createElement("strong");
-      et.textContent = "영상 준비 중입니다.";
+      et.textContent = "관리 영상은 유튜브에서 보실 수 있어요.";
       var ep = document.createElement("p");
-      ep.textContent = "이 메뉴의 관리 영상은 아직 준비 중입니다. 더 많은 관리 과정은 레푸스 포항시청점 공식 YouTube 채널에서 먼저 보실 수 있어요.";
+      ep.textContent = "레푸스 포항시청점 공식 YouTube 채널에서 다양한 발 관리 과정을 확인해 보세요.";
       var yt = document.createElement("a");
       yt.className = "mv-empty-yt";
       yt.href = POHANG_LINKS.youtube;
@@ -836,16 +829,6 @@
         a.appendChild(bd);
         modalReviews.appendChild(a);
       });
-    } else {
-      var empty = document.createElement("div");
-      empty.className = "rv-empty";
-      var es = document.createElement("strong");
-      es.textContent = (menu ? menu.title : "") + " 관련 블로그 후기 글은 준비 중입니다.";
-      var ep = document.createElement("p");
-      ep.textContent = "아래 네이버 방문자 후기에서 실제 고객님들의 후기를 바로 확인해 보실 수 있어요.";
-      empty.appendChild(es);
-      empty.appendChild(ep);
-      modalReviews.appendChild(empty);
     }
 
     var vh = document.createElement("p");

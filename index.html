@@ -19,6 +19,7 @@
   <!-- 파비콘: 발 모양 로고 없이 R 모노그램만 사용 -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C62038'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='800' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="extras.css">
   <!-- 저장된 '글자 크게' 단계(2배·3배)를 첫 화면부터 바로 적용 -->
   <script>try{var s=localStorage.getItem("refuss_text_scale");if(s==="lg"||s==="xl")document.documentElement.setAttribute("data-text-scale",s);}catch(e){}</script>
 </head>
@@ -38,7 +39,7 @@
         <a class="nav-link" href="#quick-menu">관리·가격</a>
         <a class="nav-link" href="#senior">출장 방문</a>
         <a class="nav-link" href="#first">첫 방문</a>
-        <a class="nav-link" href="#space">매장 둘러보기</a>
+        <a class="nav-link" href="#tour">매장 둘러보기</a>
         <a class="nav-link" href="#faq">자주 묻는 질문</a>
         <a class="nav-link" href="#visit">오시는 길</a>
         <a class="nav-cta" href="https://m.booking.naver.com/booking/13/bizes/659264" target="_blank" rel="noopener">예약</a>
@@ -53,7 +54,7 @@
         <a href="#quick-menu" data-menu-link><strong>관리·가격</strong><span>내성발톱 · 두꺼운 발톱 · 발 각질 · 맞춤 인솔</span></a>
         <a href="#senior" data-menu-link><strong>출장 방문</strong><span>노인요양원·노인요양시설 전용 출장</span></a>
         <a href="#first" data-menu-link><strong>첫 방문</strong><span>관리 전 발 상태 확인 3단계</span></a>
-        <a href="#space" data-menu-link><strong>매장 둘러보기</strong><span>OUR SPACE · 편안함까지 생각한 공간</span></a>
+        <a href="#tour" data-menu-link><strong>매장 둘러보기</strong><span>OUR SPACE · 편안함까지 생각한 공간</span></a>
         <a href="#faq" data-menu-link><strong>자주 묻는 질문</strong><span>방문 전 확인하세요</span></a>
         <a href="#visit" data-menu-link><strong>오시는 길</strong><span>주차 · 영업시간 · 상담 안내</span></a>
         <div class="menu-panel-cta">
@@ -87,30 +88,34 @@
       <div class="hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">포항시청점 · 독일식 발 관리</p>
-          <h1 id="hero-title"><span class="h1-line">발톱 하나로 달라지는 걸음,</span> <span class="h1-line">536개 후기가 선택한</span> <span class="h1-line">포항 발 관리<span class="dot">.</span></span></h1>
+          <h1 id="hero-title"><span class="h1-line">발톱 하나로 달라지는 걸음,</span> <span class="h1-line">포항 발 관리<span class="dot">.</span></span></h1>
           <p class="hero-sub">내성발톱·발톱 스케일링·각질·맞춤 인솔·출장 방문까지,<br>독일식 포도로지로 관리하는 포항 문제성 발 관리 전문점.</p>
         </div>
         <div class="hero-visual">
           <!-- 히어로 슬라이드쇼: 실제 매장 사진 4장 · 3초 자동 크로스페이드(0.85s) · 하단 점 인디케이터로 직접 전환 -->
           <div class="hero-slides" id="hero-slides" data-hero-slides data-interval="3000" role="group" aria-roledescription="슬라이드쇼" aria-label="레푸스 포항시청점 매장 사진">
-            <figure class="hero-slide is-active" data-slide="0">
-              <img src="assets/hero-01.jpg" alt="전문 관리사가 조명 아래에서 고객의 발 관리를 진행하고 있는 레푸스 포항시청점" width="1800" height="750" loading="eager" decoding="async" fetchpriority="high">
+            <figure class="hero-slide hero-slide-care is-active" data-slide="care">
+              <img src="assets/tour/main-care.webp" alt="위생 가운과 장갑, 마스크를 착용하고 발 관리를 하는 레푸스 관리사" width="1254" height="1254" loading="eager" decoding="async" fetchpriority="high">
+            </figure>
+            <figure class="hero-slide" data-slide="0" aria-hidden="true">
+              <img src="assets/tour/02.jpg" alt="밝고 넓은 레푸스 포항시청점 내부" width="1920" height="1080" loading="eager" decoding="async">
             </figure>
             <figure class="hero-slide" data-slide="1" aria-hidden="true">
-              <img src="assets/hero-02.jpg" alt="관리실 1·2·3으로 나뉜 프라이빗 개별 관리실 복도" width="1800" height="750" loading="eager" decoding="async">
+              <img src="assets/tour/06.jpg" alt="관리실 1과 관리실 2" width="1920" height="1080" loading="lazy" decoding="async">
             </figure>
             <figure class="hero-slide" data-slide="2" aria-hidden="true">
-              <img src="assets/hero-03.jpg" alt="프라이빗 1:1 관리실의 REFUSS 케어 의자와 집진기" width="1800" height="750" loading="eager" decoding="async">
+              <img src="assets/tour/07.jpg" alt="레푸스 관리 의자" width="1920" height="1080" loading="lazy" decoding="async">
             </figure>
             <figure class="hero-slide" data-slide="3" aria-hidden="true">
-              <img src="assets/hero-04.jpg" alt="고온 멸균기 MELAG Sterilisator 75와 멸균 기구" width="1800" height="750" loading="eager" decoding="async">
+              <img src="assets/tour/09.jpg" alt="고온 멸균기와 도구" width="1920" height="1080" loading="lazy" decoding="async">
             </figure>
           </div>
           <div class="hero-dots" role="group" aria-label="히어로 사진 고르기">
-            <button class="hero-dot" type="button" aria-label="1번째 사진: 관리 진행 중" aria-current="true"></button>
-            <button class="hero-dot" type="button" aria-label="2번째 사진: 프라이빗 관리실"></button>
-            <button class="hero-dot" type="button" aria-label="3번째 사진: 1:1 케어 의자"></button>
-            <button class="hero-dot" type="button" aria-label="4번째 사진: 고온 멸균기"></button>
+            <button class="hero-dot" type="button" aria-label="1번째 사진: 발 관리 모습" aria-current="true"></button>
+            <button class="hero-dot" type="button" aria-label="2번째 사진: 매장 내부"></button>
+            <button class="hero-dot" type="button" aria-label="3번째 사진: 관리실"></button>
+            <button class="hero-dot" type="button" aria-label="4번째 사진: 관리 의자"></button>
+            <button class="hero-dot" type="button" aria-label="5번째 사진: 고온 멸균기"></button>
           </div>
         </div>
       </div>
@@ -174,6 +179,51 @@
         </article>
       </div>
     </section>
+
+    <!-- ───────────── 매장 둘러보기(방문 순서) · 체인 안내 ───────────── -->
+<section class="tour" id="tour" aria-labelledby="tour-title"><div class="tour-head"><p class="eyebrow">매장 미리보기</p><h2 id="tour-title">문을 열고 들어오는 순간부터</h2><p>실제 방문하시는 순서대로 매장을 둘러보세요.</p></div>
+<div class="tour-nav" role="group" aria-label="공간 고르기"><button type="button">도착</button>
+<button type="button">입장</button>
+<button type="button">접수</button>
+<button type="button">상담</button>
+<button type="button">발 측정</button>
+<button type="button">관리실</button>
+<button type="button">관리</button>
+<button type="button">위생</button>
+<button type="button">멸균</button>
+<button type="button">포장</button>
+</div>
+<div class="tour-wrap"><ul class="tour-track" tabindex="0" aria-label="매장 사진"><li><img src="assets/tour/01.jpg" alt="매장 앞에 도착했어요" width="1920" height="1080"><div class="tour-cap"><strong>매장 앞에 도착했어요</strong><p>대이로111번길 4-1, 1층입니다. 빨간 글자의 REFUSS 간판을 찾아 주세요.</p></div>
+</li>
+<li><img src="assets/tour/02.jpg" alt="어서 오세요" width="1920" height="1080" loading="lazy"><div class="tour-cap"><strong>어서 오세요</strong><p>문을 열면 밝고 넓은 공간이 먼저 맞이합니다. 편하게 들어오세요.</p></div>
+</li>
+<li><img src="assets/tour/03.jpg" alt="예약을 확인해 드려요" width="1920" height="1080" loading="lazy"><div class="tour-cap"><strong>예약을 확인해 드려요</strong><p>접수대에서 성함을 말씀해 주시면 안내해 드립니다.</p></div>
+</li>
+<li><img src="assets/tour/04.jpg" alt="불편한 점을 들려주세요" width="1920" height="1080" loading="lazy"><div class="tour-cap"><strong>불편한 점을 들려주세요</strong><p>발 상태와 생활습관을 함께 살펴보고, 관리 방법과 비용을 먼저 안내합니다.</p></div>
+</li>
+<li><img src="assets/tour/05.jpg" alt="내 발을 확인해요" width="1920" height="1080" loading="lazy"><div class="tour-cap"><strong>내 발을 확인해요</strong><p>필요한 경우 장비로 발 모양과 압력 분포를 확인합니다.</p></div>
+</li>
+<li><img src="assets/tour/06.jpg" alt="나만의 공간으로 이동해요" width="1920" height="1080" loading="lazy"><div class="tour-cap"><strong>나만의 공간으로 이동해요</strong><p>나누어진 개별 관리실에서 1:1로 관리합니다.</p></div>
+</li>
+<li><img src="assets/tour/07.jpg" alt="편안히 기대어 쉬세요" width="1920" height="1080" loading="lazy"><div class="tour-cap"><strong>편안히 기대어 쉬세요</strong><p>의자에 기대 계시는 동안 발 상태에 맞춰 관리해 드립니다.</p></div>
+</li>
+<li><img src="assets/tour/08.jpg" alt="도구는 이렇게 준비해요" width="1920" height="1080" loading="lazy"><div class="tour-cap"><strong>도구는 이렇게 준비해요</strong><p>초음파 세척기, 멸균기, 포장기, 자외선 소독기를 갖추고 있습니다.</p></div>
+</li>
+<li><img src="assets/tour/09.jpg" alt="고온에서 멸균해요" width="1920" height="1080" loading="lazy"><div class="tour-cap"><strong>고온에서 멸균해요</strong><p>세척한 도구를 고온 멸균기에 넣어 멸균합니다.</p></div>
+</li>
+<li><img src="assets/tour/10.jpg" alt="하나씩 포장해 보관해요" width="1920" height="1080" loading="lazy"><div class="tour-cap"><strong>하나씩 포장해 보관해요</strong><p>멸균한 도구는 개별 포장해 다음 관리까지 깨끗하게 보관합니다.</p></div>
+</li>
+</ul>
+<button class="tour-arrow tour-prev" type="button" aria-label="이전 공간">‹</button>
+<button class="tour-arrow tour-next" type="button" aria-label="다음 공간">›</button>
+</div>
+</section>
+<section class="chain" id="chain"><div><h2>전국 180여 개 매장의 레푸스, 포항에서도 같은 기준으로</h2><ul><li><strong>본사 위생 기준</strong><p>레푸스 본사의 6단계 위생 절차를 포항시청점에서도 똑같이 지킵니다.</p></li>
+<li><strong>본사 관리 프로그램</strong><p>레푸스의 독일식 발 관리 프로그램과 전용 제품을 사용합니다.</p></li>
+<li><strong>포항에서 가까이</strong><p>포항시청 인근에서 레푸스의 관리를 만나보세요.</p></li>
+</ul>
+<p class="chain-src">레푸스 본사 홈페이지 매장안내 기준 · 2027년 1월</p></div>
+</section>
 
     <!-- ───────────── 5. 첫 방문 관리 절차 ───────────── -->
 
@@ -272,7 +322,7 @@
         <div class="director-card">
           <div class="director-profile">
             <figure class="director-photo">
-              <img src="assets/director.jpg" alt="레푸스 포항시청점 대표원장 이서하가 고객의 발톱을 살피며 발 관리를 진행하고 있는 모습" width="960" height="960" loading="lazy" decoding="async">
+              <img src="assets/director-portrait.jpg" alt="레푸스 포항시청점 대표원장 이서하" width="848" height="1060" loading="lazy" decoding="async">
             </figure>
           </div>
           <div class="director-body">
@@ -314,28 +364,6 @@
           <p class="section-desc">처음 방문하시는 순간부터 관리가 끝나는 순간까지 편안하고 쾌적한 환경을 준비했습니다.</p>
         </div>
 
-        <!-- 매장 사진 갤러리: 포항시청점 실제 매장 사진 7장(assets/shop) · 큰 대표 사진(좌/우 화살표 · n / 7 배지 · 누르면 확대) + 썸네일 7장 · 탭하면 풀스크린 라이트박스(#shop-lightbox)
-             썸네일을 누르면 대표 사진이 즉시 바뀌고, 대표 사진을 누르면 크게 봅니다. -->
-        <div class="space-gallery" data-space-gallery>
-          <div class="space-stage" id="space-stage">
-            <img class="space-stage-img" id="space-stage-img" src="assets/shop/system.jpg" alt="레푸스 포항시청점만의 차별화된 관리 시스템 — 독일식 포도로지·멸균·소독 시스템·프라이빗 개별 관리실" width="1000" height="1000" loading="lazy" decoding="async">
-            <button class="space-stage-open" type="button" id="space-open" aria-haspopup="dialog" aria-controls="shop-lightbox" aria-label="매장 사진 1번째 크게 보기 (1 / 7)"></button>
-            <button class="space-view-arrow space-view-prev" type="button" id="space-prev" aria-label="이전 매장 사진" aria-controls="space-stage">‹</button>
-            <button class="space-view-arrow space-view-next" type="button" id="space-next" aria-label="다음 매장 사진" aria-controls="space-stage">›</button>
-            <span class="space-view-count" id="space-count" aria-live="polite">1 / 7</span>
-            <span class="space-view-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7"/></svg>크게 보기</span>
-          </div>
-          <ul class="space-thumbs" id="space-thumbs" aria-label="레푸스 포항시청점 매장 사진 7장 — 눌러서 대표 사진 보기">
-            <li><button class="space-thumb is-active" type="button" data-space-index="0" data-full="assets/shop/system.jpg" data-w="1000" data-h="1000" data-alt="레푸스 포항시청점만의 차별화된 관리 시스템 — 독일식 포도로지·멸균·소독 시스템·프라이빗 개별 관리실" aria-label="1번째 매장 사진 보기: 차별화된 관리 시스템" aria-current="true"><img src="assets/space/thumbs/space-01.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="1" data-full="assets/shop/consult.jpg" data-w="1000" data-h="1000" data-alt="체계적인 첫 방문상담 — 발 상태·생활습관·신발·체형까지 꼼꼼하게 확인" aria-label="2번째 매장 사진 보기: 체계적인 첫 방문상담"><img src="assets/space/thumbs/space-02.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="2" data-full="assets/shop/private.jpg" data-w="1000" data-h="1000" data-alt="프라이빗 관리공간 — 편안하고 위생적인 개별 관리실" aria-label="3번째 매장 사진 보기: 프라이빗 관리공간"><img src="assets/space/thumbs/space-03.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="3" data-full="assets/shop/equipment.jpg" data-w="1000" data-h="1000" data-alt="전문 장비를 활용한 맞춤 풋케어 — 발과 발톱 상태에 따른 세심하고 정확한 관리" aria-label="4번째 매장 사진 보기: 전문 장비를 활용한 맞춤 풋케어"><img src="assets/space/thumbs/space-04.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="4" data-full="assets/shop/hygiene.jpg" data-w="1000" data-h="1000" data-alt="보이지 않는 위생까지 꼼꼼하게 — 초음파 세척·고온 멸균(MELAG)·멸균 포장" aria-label="5번째 매장 사진 보기: 철저한 위생·멸균 시스템"><img src="assets/space/thumbs/space-05.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="5" data-full="assets/shop/process.jpg" data-w="1000" data-h="1000" data-alt="처음 방문하시나요? 한눈에 보는 관리 프로세스 — 상담·발 상태 확인·맞춤 관리·사후관리 안내" aria-label="6번째 매장 사진 보기: 한눈에 보는 관리 프로세스"><img src="assets/space/thumbs/space-06.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="6" data-full="assets/shop/parents.jpg" data-w="1000" data-h="1000" data-alt="부모님의 발 건강도 함께 — 어르신도 편안하고 안전한 맞춤 풋케어" aria-label="7번째 매장 사진 보기: 부모님의 발 건강도 함께"><img src="assets/space/thumbs/space-07.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-          </ul>
-        </div>
-
         <div class="about-video">
           <div class="about-video-copy">
             <p class="eyebrow">매장 영상</p>
@@ -350,19 +378,45 @@
       </div>
     </section>
 
+    <!-- ───────────── 위생 관리 ───────────── -->
+    <section class="section hyg-section" id="hygiene"><div class="section-inner"><div class="section-head"><p class="eyebrow">위생 관리</p><h2>깨끗한 도구로 시작합니다</h2><p class="section-desc">고객님께 사용하는 도구는 레푸스의 6단계 위생 절차에 따라 준비합니다.</p></div>
+<ol class="hyg-steps"><li><span class="hyg-num">STEP 1</span><strong>도구 소독</strong><p>사용한 비트와 도구를 소독액에 담가 소독합니다.</p></li>
+<li><span class="hyg-num">STEP 2</span><strong>초음파 세척</strong><p>소독한 도구를 초음파로 세척합니다.</p></li>
+<li><span class="hyg-num">STEP 3</span><strong>고온 멸균</strong><p>세척한 도구를 180°C에서 멸균합니다.</p></li>
+<li><span class="hyg-num">STEP 4</span><strong>개별 포장</strong><p>멸균한 도구를 하나씩 위생적으로 포장합니다.</p></li>
+<li><span class="hyg-num">STEP 5</span><strong>자외선 소독기 보관</strong><p>포장한 도구를 자외선 소독기에 넣어 보관합니다.</p></li>
+<li><span class="hyg-num">STEP 6</span><strong>신발 소독</strong><p>관리를 받으시는 동안 신발도 소독해 드립니다.</p></li>
+</ol>
+<div class="hyg-video"><h3>레푸스 본사 소개 영상</h3><p>레푸스의 관리 과정과 6단계 위생 시스템을 약 2분 40초 영상으로 확인해 보세요.</p><video controls playsinline preload="metadata" src="assets/media/refuss-hq.mp4#t=60"></video></div>
+</div>
+</section>
+
     <!-- ───────────── 6-1. 방송·소개 영상 ───────────── -->
     <section class="section broadcast-section" id="broadcast" aria-labelledby="broadcast-title">
       <div class="section-inner">
         <div class="section-head">
           <p class="eyebrow">방송 · 브랜드 소개</p>
-          <h2 id="broadcast-title">언론과 방송이 주목한 레푸스</h2>
+          <h2 id="broadcast-title">레푸스 브랜드 방송 소개</h2>
           <p class="section-desc">독일식 발 관리 전문 브랜드 레푸스의 방송 출연 영상과 소개 영상을 확인해 보세요.</p>
         </div>
 
         <div class="broadcast-grid">
+          <a class="broadcast-card broadcast-feature" href="https://www.youtube.com/watch?v=Gcs1FUP6hUs&amp;t=79s" target="_blank" rel="noopener">
+            <div class="broadcast-thumb">
+              <img src="assets/media/broadcast-00-zzanhan-scene-hd.jpg" alt="짠한형 영상에서 레푸스 풋크림을 발에 바르는 장면" width="1920" height="1080" loading="lazy" decoding="async">
+              <span class="broadcast-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M9 7v10l8.5-5L9 7z"/></svg></span>
+              <span class="broadcast-badge">유튜브</span>
+            </div>
+            <div class="broadcast-body">
+              <div class="feature-head"><img src="assets/media/zzanhan-channel.jpg" alt="짠한형 신동엽 유튜브 채널 로고" width="240" height="240" loading="lazy" decoding="async"><div><h3>‘짠한형 신동엽’에서 소개된 레푸스</h3>
+              <p class="broadcast-meta">짠한형 공식 채널 · 116회 H.O.T. 편 · 2025년 10월 · 광고 포함</p></div></div>
+              <span class="broadcast-cta">YouTube에서 보기 ↗</span>
+            </div>
+          </a>
+
           <a class="broadcast-card" href="https://youtu.be/Zd-AGa1wsgA" target="_blank" rel="noopener">
             <div class="broadcast-thumb">
-              <img src="assets/media/broadcast-01-yonhap.jpg" alt="연합뉴스TV 찾아라 성공레시피 레푸스편 방송" loading="lazy" decoding="async">
+              <img src="assets/media/broadcast-01-yonhap-hd.jpg" alt="연합뉴스TV 찾아라 성공레시피 레푸스편 방송" loading="lazy" decoding="async">
               <span class="broadcast-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M9 7v10l8.5-5L9 7z"/></svg></span>
               <span class="broadcast-badge">TV 방송</span>
             </div>
@@ -375,7 +429,7 @@
 
           <a class="broadcast-card" href="https://youtu.be/6QzVmM-LiZI" target="_blank" rel="noopener">
             <div class="broadcast-thumb">
-              <img src="assets/media/broadcast-02-glamme.jpg" alt="글램미 홍지윤의 발 관리 솔루션 레푸스" loading="lazy" decoding="async">
+              <img src="assets/media/broadcast-02-glamme-hd.jpg" alt="글램미 홍지윤의 발 관리 솔루션 레푸스" loading="lazy" decoding="async">
               <span class="broadcast-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M9 7v10l8.5-5L9 7z"/></svg></span>
               <span class="broadcast-badge">뷰티 방송</span>
             </div>
@@ -388,7 +442,7 @@
 
           <a class="broadcast-card" href="https://youtu.be/kt7n_pPCitg" target="_blank" rel="noopener">
             <div class="broadcast-thumb">
-              <img src="assets/media/broadcast-03-intro.jpg" alt="레푸스 소개영상" loading="lazy" decoding="async">
+              <img src="assets/media/broadcast-03-intro-hd.jpg" alt="레푸스 소개영상" loading="lazy" decoding="async">
               <span class="broadcast-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M9 7v10l8.5-5L9 7z"/></svg></span>
               <span class="broadcast-badge">브랜드 소개</span>
             </div>
@@ -412,6 +466,15 @@
         </div>
 
         <div class="faq-list">
+<div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-n0"><span><span class="faq-label">관리 전 확인</span><span class="faq-q">관리 전에 미리 말씀드려야 할 것이 있나요?</span></span><span class="acc-icon" aria-hidden="true">+</span></button>
+<div class="faq-a" id="faq-n0" role="region" hidden><p>상처나 진물, 심한 통증이 있거나 병·의원 진료를 받고 계신다면 예약하실 때 미리 말씀해 주세요. 발 상태에 따라 관리를 미루고 병·의원 진료를 먼저 안내해 드릴 수 있습니다.</p></div>
+</div>
+<div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-n1"><span><span class="faq-label">관리 느낌</span><span class="faq-q">관리할 때 아픈가요?</span></span><span class="acc-icon" aria-hidden="true">+</span></button>
+<div class="faq-a" id="faq-n1" role="region" hidden><p>발 상태와 민감한 정도에 따라 느낌이 다를 수 있습니다. 관리 중 불편하시면 바로 말씀해 주세요. 상태를 확인하면서 진행합니다.</p></div>
+</div>
+<div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-n2"><span><span class="faq-label">위생 관리</span><span class="faq-q">관리 도구는 어떻게 소독하나요?</span></span><span class="acc-icon" aria-hidden="true">+</span></button>
+<div class="faq-a" id="faq-n2" role="region" hidden><p>소독액 소독, 초음파 세척, 고온 멸균을 거친 뒤 하나씩 포장해 자외선 소독기에 보관합니다.</p></div>
+</div>
           <div class="faq-item">
             <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-0" id="faq-0-btn">
               <span><span class="faq-label">비용 안내</span><span class="faq-q">발톱 전체를 관리하면 비용은 얼마나 발생하나요?</span></span>
@@ -429,7 +492,7 @@
             </button>
             <div class="faq-a" id="faq-1" role="region" aria-labelledby="faq-1-btn" hidden>
               <p>두껍고 변색된 발톱의 표면을 상태에 맞게 정리하는 관리입니다. 발톱 1개 기준으로 엄지발톱 50,000~150,000원, 작은 발톱 10,000~30,000원이며, 발톱의 두께와 변형 정도, 관리가 필요한 발톱의 개수에 따라 총비용이 달라집니다.</p>
-              <p>염증이나 감염 등 질환이 의심되는 경우에는 병·의원 진료를 먼저 안내합니다.</p>
+              <p>상처나 진물, 심한 통증이 있는 경우에는 병·의원 진료를 먼저 안내합니다.</p>
             </div>
           </div>
 
@@ -639,7 +702,7 @@
         <div class="wide"><dt>영업시간</dt><dd>매일 10:00 ~ 20:00 (100% 예약제 · 명절 별도 안내 · 방문 전 전화 확인)</dd></div>
       </dl>
 
-      <p class="footer-note">본 매장의 관리는 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 염증이나 감염 등 질환이 의심되는 경우 병·의원 진료를 우선 안내합니다.</p>
+      <p class="footer-note">본 매장의 관리는 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 상처나 진물, 심한 통증이 있는 경우 병·의원 진료를 우선 안내합니다.</p>
       <p class="footer-copy">© 레푸스 포항시청점. All rights reserved.</p>
     </div>
   </footer>
@@ -691,7 +754,7 @@
             <p class="price-note" id="modal-price-note"></p>
             <div class="modal-price-extra" id="modal-price-extra" hidden></div>
           </div>
-          <p class="modal-cost-notice">본 프로그램은 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 질환이나 염증·감염 등이 의심되는 경우 병·의원 진료를 우선 안내합니다.</p>
+          <p class="modal-cost-notice">본 프로그램은 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 상처나 진물, 심한 통증이 있는 경우 병·의원 진료를 우선 안내합니다.</p>
         </section>
 
         <!-- 섹션 2: 전후 사진 (실제 사례 갤러리) -->
@@ -853,7 +916,7 @@
           <p class="photo-modal-note senior-cases-note">관리 전·후 사진은 본인·보호자 동의를 받은 사진만 게시하며, 결과는 사람마다 다를 수 있습니다.</p>
         </section>
 
-        <p class="price-note senior-modal-note">방문 전 전화·카카오톡 사진 상담으로 발 상태를 먼저 확인한 뒤 예약을 안내해 드립니다. 본 관리는 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 질환이나 염증·감염 등이 의심되는 경우 병·의원 진료를 우선 안내합니다.</p>
+        <p class="price-note senior-modal-note">방문 전 전화·카카오톡 사진 상담으로 발 상태를 먼저 확인한 뒤 예약을 안내해 드립니다. 본 관리는 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 상처나 진물, 심한 통증이 있는 경우 병·의원 진료를 우선 안내합니다.</p>
       </div>
 
       <div class="photo-modal-sticky senior-modal-sticky">
@@ -912,8 +975,8 @@
         <figcaption class="brace-lightbox-caption" id="brace-lightbox-caption"></figcaption>
       </figure>
       <div class="brace-lightbox-nav">
-        <button class="shop-lightbox-arrow" type="button" id="brace-lightbox-prev" aria-label="이전 교정기 사진">‹</button>
-        <button class="shop-lightbox-arrow" type="button" id="brace-lightbox-next" aria-label="다음 교정기 사진">›</button>
+        <button class="shop-lightbox-arrow" type="button" id="brace-lightbox-prev" aria-label="이전 관리 제품 사진">‹</button>
+        <button class="shop-lightbox-arrow" type="button" id="brace-lightbox-next" aria-label="다음 관리 제품 사진">›</button>
       </div>
     </div>
   </div>
@@ -951,6 +1014,7 @@
   <!-- 네이버 톡톡 연결 준비 중 안내 토스트 -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="extras.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
