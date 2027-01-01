@@ -136,19 +136,19 @@
         <div class="quick-grid">
           <button class="quick-card" type="button" data-photo="ingrown" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="내성발톱 — 비용·전후 사진·관리 영상·후기 보기">
             <img src="assets/quick/quick-01.png?v=2" alt="내성발톱 관리 전·후 사진" width="696" height="510" loading="eager" decoding="async">
-            <span class="quick-card-cta">가격표·전후사진 보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
+            <span class="quick-card-cta">전후사진 · 비용보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
           </button>
           <button class="quick-card" type="button" data-photo="scaling" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="두꺼운 발톱(발톱 스케일링) — 비용·전후 사진·관리 영상·후기 보기">
             <img src="assets/quick/quick-02.png?v=2" alt="두꺼운 발톱 관리 전·후 사진" width="696" height="510" loading="eager" decoding="async">
-            <span class="quick-card-cta">가격표·전후사진 보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
+            <span class="quick-card-cta">전후사진 · 비용보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
           </button>
           <button class="quick-card" type="button" data-photo="callus" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="발 각질 — 비용·전후 사진·관리 영상·후기 보기">
             <img src="assets/quick/quick-03.png?v=2" alt="발 각질 관리 전·후 사진" width="696" height="510" loading="eager" decoding="async">
-            <span class="quick-card-cta">가격표·전후사진 보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
+            <span class="quick-card-cta">전후사진 · 비용보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
           </button>
           <button class="quick-card" type="button" data-photo="insole" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="맞춤 인솔 — 비용·전후 사진·관리 영상·후기 보기">
             <img src="assets/quick/quick-04.png?v=2" alt="맞춤 인솔 적용 전·후 사진" width="696" height="510" loading="eager" decoding="async">
-            <span class="quick-card-cta">가격표·전후사진 보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
+            <span class="quick-card-cta">전후사진 · 비용보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
           </button>
         </div>
 
@@ -235,27 +235,41 @@
 
     <!-- ───────────── 상담과 예약(상담 안내는 여기 한 곳에만) ───────────── -->
     <section class="choose" id="choose" aria-labelledby="choose-title">
-      <div class="choose-in">
-        <h2 id="choose-title">상담과 예약, 이렇게 하세요</h2>
-        <div class="choose-grid">
-          <div class="choose-item">
-            <h3>처음이거나 비용이 궁금하시면</h3>
-            <ol class="ask-steps">
-              <li><img src="assets/consult-step-1.png" alt="" width="220" height="185" loading="lazy" decoding="async"><div><strong>발 사진 찍기</strong><span>위·옆에서 밝게</span></div></li>
-              <li><img src="assets/consult-step-2.png" alt="" width="220" height="185" loading="lazy" decoding="async"><div><strong>카톡·문자 보내기</strong><span>불편한 곳도 함께</span></div></li>
-              <li><img src="assets/consult-step-3.png" alt="" width="220" height="185" loading="lazy" decoding="async"><div><strong>예상 비용 안내</strong><span>확인 후 방문 예약</span></div></li>
-            </ol>
-            <p>매장 방문 상담만은 어려우니 먼저 문의해 주세요.</p>
-            <div class="choose-btns"><a class="btn choose-kakao" href="https://pf.kakao.com/_gGjxks/chat" target="_blank" rel="noopener">카톡 사진 상담</a><a class="btn btn-outline" href="tel:01021458119">전화 상담</a></div>
-            <small>관리 중에는 답장이 늦을 수 있어요. 보내주신 순서대로 답장드리겠습니다.</small>
-          </div>
-          <div class="choose-item">
-            <h3>받을 관리를 정하셨다면</h3>
-            <p>평일, 주말 상관없이 매일 관리받으실 수 있습니다.<br>원하는 날짜와 시간을 골라 바로 예약하세요.</p>
-            <div class="choose-btns"><a class="btn btn-primary" href="https://m.booking.naver.com/booking/13/bizes/659264" target="_blank" rel="noopener">네이버 예약</a></div>
-            <p class="deposit-note">예약금 20,000원은 관리 비용에서 전액 빼드려요.</p>
-            <small>전날까지 취소하면 전액 환불되고, 당일 취소는 환불되지 않아요.</small>
-          </div>
+      <div class="choose-in choose-chat">
+        <div class="cc-head"><h2 id="choose-title">발 사진으로 예상 비용을 물어보세요</h2><p>카톡과 문자 모두 상담할 수 있어요.</p><p class="cc-num">문자 <a href="sms:01021458119">010-2145-8119</a></p></div>
+<div class="talk" id="talk">
+<div class="talk-tabs" role="group" aria-label="고민별 상담 예시 고르기"><button type="button" data-chat="thick" aria-pressed="true">두꺼운 발톱</button><button type="button" data-chat="ingrown" aria-pressed="false">내성발톱</button><button type="button" data-chat="callus" aria-pressed="false">발 각질</button></div>
+<div class="talk-win"><div class="talk-body">
+<div class="tk-talk" data-talk="thick">
+<p class="tk me" data-at="300">부모님 발톱이 두꺼워서 집에서 깎기 어려워요. 비용이 얼마나 들까요?</p>
+<div class="tk me tk-photos" data-at="1300"><figure><img src="assets/chat/thick-1.jpg" alt="발을 앞에서 찍은 예시 사진" width="360" height="360" loading="lazy" decoding="async"><figcaption>위에서</figcaption></figure><figure><img src="assets/chat/thick-2.jpg" alt="발을 옆에서 찍은 예시 사진" width="360" height="360" loading="lazy" decoding="async"><figcaption>옆에서</figcaption></figure></div>
+<div class="tk shop" data-at="3000"><img class="tk-face" src="assets/chat/shop.jpg" alt="" width="120" height="120" loading="lazy" decoding="async"><div><b>레푸스 포항시청점</b><p>엄지발톱 1개 5만~15만 원, 작은 발톱 1개 1만~3만 원이에요.</p></div><span class="tk-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<p class="tk shop-next" data-at="4300">첫 방문은 약 1시간 30분이고, 총비용은 관리 전에 알려드려요.</p>
+<p class="tk me" data-at="5600">미리 알 수 있어서 안심되네요. 예약할게요!</p>
+</div>
+<div class="tk-talk" data-talk="ingrown" data-off>
+<p class="tk me" data-at="300">엄지발톱이 파고들어서 걸을 때 불편해요. 비용이 얼마나 들까요?</p>
+<div class="tk me tk-photos" data-at="1300"><figure><img src="assets/chat/ingrown-1.jpg" alt="발을 앞에서 찍은 예시 사진" width="360" height="360" loading="lazy" decoding="async"><figcaption>위에서</figcaption></figure><figure><img src="assets/chat/ingrown-2.jpg" alt="발을 옆에서 찍은 예시 사진" width="360" height="360" loading="lazy" decoding="async"><figcaption>옆에서</figcaption></figure></div>
+<div class="tk shop" data-at="3000"><img class="tk-face" src="assets/chat/shop.jpg" alt="" width="120" height="120" loading="lazy" decoding="async"><div><b>레푸스 포항시청점</b><p>관리 방법에 따라 8만~16만 원이에요. 발톱에 맞는 방법을 안내해 드려요.</p></div><span class="tk-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<p class="tk shop-next" data-at="4300">첫 방문은 약 1시간 30분이고, 총비용은 관리 전에 알려드려요.</p>
+<p class="tk me" data-at="5600">미리 알 수 있어서 안심되네요. 예약할게요!</p>
+</div>
+<div class="tk-talk" data-talk="callus" data-off>
+<p class="tk me" data-at="300">발뒤꿈치 각질이 두껍고 거칠어요. 비용이 얼마나 들까요?</p>
+<div class="tk me tk-photos" data-at="1300"><figure><img src="assets/chat/callus-1.jpg" alt="발뒤꿈치를 뒤에서 찍은 예시 사진" width="360" height="360" loading="lazy" decoding="async"><figcaption>뒤에서</figcaption></figure><figure><img src="assets/chat/callus-2.jpg" alt="발을 옆에서 찍은 예시 사진" width="360" height="360" loading="lazy" decoding="async"><figcaption>옆에서</figcaption></figure></div>
+<div class="tk shop" data-at="3000"><img class="tk-face" src="assets/chat/shop.jpg" alt="" width="120" height="120" loading="lazy" decoding="async"><div><b>레푸스 포항시청점</b><p>양발 기준 10만 원부터예요. 두께와 넓이에 따라 달라질 수 있어요.</p></div><span class="tk-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<p class="tk shop-next" data-at="4300">첫 방문은 약 1시간 30분이고, 총비용은 관리 전에 알려드려요.</p>
+<p class="tk me" data-at="5600">미리 알 수 있어서 안심되네요. 예약할게요!</p>
+</div>
+</div>
+<div class="talk-send"><strong>내 발 사진 보내고 비용 물어보기</strong><div><a class="ts-kakao" href="https://pf.kakao.com/_gGjxks/chat" target="_blank" rel="noopener">카톡 상담</a><a class="ts-sms" href="sms:01021458119">문자 상담</a></div></div></div>
+<div class="talk-foot"><small>사진 상담 과정을 보여드리는 예시 대화입니다.</small><button type="button" class="talk-again">다시 보기</button></div>
+</div>
+        <div class="cc-more">
+          <small>매장 방문 상담만은 어려우니 먼저 문의해 주세요.</small>
+          <small>관리 중에는 답장이 늦을 수 있어요. 보내주신 순서대로 답장드리겠습니다.</small>
+          <p class="cc-book"><span>받을 관리를 정하셨다면</span> <a href="https://m.booking.naver.com/booking/13/bizes/659264" target="_blank" rel="noopener">네이버에서 바로 예약</a></p>
+          <small>예약금 20,000원은 관리 비용에서 전액 빼드려요.</small>
         </div>
       </div>
     </section>

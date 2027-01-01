@@ -208,7 +208,7 @@ html[data-text-scale] .hyg-badge{font-size:18px;padding:9px 14px}
 /* 빨강 한 가지로 통일: 보조 버튼과 유튜브 표시는 검정 */
 .ch-yt,.broadcast-play,.broadcast-cta{background:var(--ink)!important}
 .lang-btn{color:var(--ink)!important;border-color:var(--line)!important}
-.text-scale-btn{background:var(--ink)!important;border-color:var(--ink)!important;box-shadow:none!important}
+.text-scale-btn{background:#7B142B!important;border-color:#7B142B!important;box-shadow:none!important}
 /* 영상 2개 먼저 보이기 */
 .broadcast-two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .broadcast-two .broadcast-play{left:auto;top:auto;right:14px;bottom:14px;transform:none}
@@ -217,3 +217,51 @@ html[data-text-scale] .hyg-badge{font-size:18px;padding:9px 14px}
 .broadcast-two .feature-head{margin-bottom:14px}.broadcast-two .feature-head img{width:60px;height:60px}
 @media(max-width:820px){.broadcast-two{grid-template-columns:1fr}}
 .broadcast-two>.broadcast-card .broadcast-badge{display:none}.media-more .broadcast-badge{display:block!important}
+/* 카톡 상담 예시 */
+.talk{margin:16px 0 4px;--tf:min(var(--ts,1),1.3)}
+.talk-tabs{display:flex;gap:8px;margin-bottom:12px}
+.talk-tabs button{flex:1 1 0;min-height:46px;padding:8px 6px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:calc(15.5px*min(var(--ts,1),1.15));line-height:1.2;letter-spacing:-.03em;word-break:keep-all;cursor:pointer}
+.talk-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.talk button:focus-visible,.talk a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.talk-win{border-radius:18px;overflow:hidden;background:#B9CCDB}
+.talk-body{display:grid;padding:16px 12px 16px}
+.tk-talk{grid-area:1/1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tk-talk[data-off]{visibility:hidden}
+.choose .talk p{margin:0;color:#1A1918;font-size:calc(16px*var(--tf));line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
+.choose .talk p.tk,.choose .tk.shop p{width:fit-content;max-width:84%;padding:10px 14px;border-radius:16px}
+.choose .talk p.me{align-self:flex-end;background:#FAE64D;border-top-right-radius:4px}
+.tk-photos{align-self:flex-end;display:grid;grid-template-columns:1fr 1fr;gap:4px;width:min(72%,300px);border-radius:14px;overflow:hidden}
+.tk-photos figure{position:relative;margin:0}.tk-photos img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.tk-photos figcaption{position:absolute;left:7px;bottom:7px;padding:3px 9px;border-radius:999px;background:rgba(26,25,24,.78);color:#fff;font-weight:700;font-size:calc(13px*min(var(--ts,1),1.2));line-height:1.4}
+.tk.shop{position:relative;display:flex;gap:9px;align-items:flex-start}
+.tk.shop>div{min-width:0;flex:1}
+.tk-face{flex:none;width:40px;height:40px;border-radius:15px;object-fit:cover}
+.tk.shop b{display:block;margin-bottom:5px;color:#2B3640;font-weight:600;font-size:calc(14px*min(var(--ts,1),1.2))}
+.choose .tk.shop p{background:#fff;border-top-left-radius:4px;max-width:100%}
+.choose .talk p.shop-next{background:#fff;margin-left:49px;max-width:calc(100% - 49px)}
+.tk-dots{position:absolute;left:49px;top:27px;display:flex;gap:5px;padding:15px 16px;border-radius:16px;border-top-left-radius:4px;background:#fff;opacity:0}
+.tk-dots i{width:7px;height:7px;border-radius:50%;background:#8B9299;animation:tkdot 1s infinite}.tk-dots i:nth-child(2){animation-delay:.15s}.tk-dots i:nth-child(3){animation-delay:.3s}
+@keyframes tkdot{0%,60%,100%{transform:none}30%{transform:translateY(-4px)}}
+.ready .tk{opacity:0;transform:translateY(14px) scale(.97)}
+.ready .tk.in{opacity:1;transform:none;transition:opacity .22s ease-out,transform .32s cubic-bezier(.2,.9,.3,1.2)}
+.ready .tk.typing{opacity:1;transform:none}.ready .tk.typing .tk-dots{opacity:1}.ready .tk.typing p{opacity:0}
+.talk-send{padding:14px 12px 12px;background:#fff}
+.talk-send strong{display:block;margin-bottom:10px;text-align:center;color:#1A1918;font-weight:800;font-size:calc(17px*min(var(--ts,1),1.2));line-height:1.35;letter-spacing:-.03em;word-break:keep-all}
+.talk-send div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.talk-send a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px;border-radius:13px;font-weight:800;font-size:calc(17px*min(var(--ts,1),1.2));letter-spacing:-.03em;line-height:1.25;text-align:center;text-decoration:none}
+.ts-kakao{background:#FAE64D;color:#1A1918}.ts-sms{background:var(--ink);color:#fff}
+.talk-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.choose .talk-foot small{margin:0}
+.talk-again{flex:none;min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:calc(15px*min(var(--ts,1),1.2));text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:820px){.choose-item:has(.talk){padding:20px 14px}}
+/* 상담 칸: 대화 하나로 */
+.choose-chat{display:grid;grid-template-columns:1fr minmax(0,560px);grid-template-rows:auto 1fr;gap:0 56px}
+.choose-chat .cc-head{align-self:end;padding-top:60px}.choose-chat .cc-head p{margin:12px 0 0;word-break:keep-all}
+.choose-chat .talk{grid-column:2;grid-row:1/3;margin:0;padding:20px;border-radius:20px;background:var(--cream)}
+.cc-more small{word-break:keep-all}
+.choose .cc-book{margin:26px 0 0;color:var(--ink);font-weight:600;word-break:keep-all}
+.cc-book a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.choose .cc-book+small{margin-top:0}
+@media(max-width:900px){.choose-chat{display:block}.choose-chat .cc-head{padding-top:0}.choose-chat .cc-head p{margin:8px 0 0}.choose-chat .talk{margin-top:18px;padding:14px 12px 8px}.choose .cc-book{margin-top:12px}}
+.choose .cc-head .cc-num{margin-top:4px;color:var(--ink);font-weight:700}.cc-num a{color:inherit;text-decoration:none}
+.cc-more small+small{margin-top:4px}
