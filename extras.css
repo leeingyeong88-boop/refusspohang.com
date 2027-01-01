@@ -317,3 +317,11 @@ html[data-text-scale] .mv-list,html[data-text-scale] .mv-list .mv-card.is-clip,h
 .mv-card.is-youtube .mv-thumb:after{content:"";position:absolute;right:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:rgba(26,25,24,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M9 6v12l9.500-6z'/%3E%3C/svg%3E") center/24px no-repeat}
 .has-two .mv-play{right:6px;bottom:6px;width:44px;height:44px}.has-two .mv-play svg{width:23px;height:23px;margin-left:2px}
 .ca-tag{display:inline-flex;align-items:center;gap:6px;margin-bottom:11px;padding:6px 13px 6px 10px;border-radius:999px;background:#1A1918;color:#fff;font-style:normal;font-size:calc(14.5px*min(var(--ts,1),1.35));line-height:1.35;letter-spacing:-.02em}.ca-tag b{font-weight:700}.ca-tag svg{flex:none;width:1.1em;height:1.1em;color:#FAE64D}
+/* 노란 상자: 조금 작게, 두 버튼은 같은 크기 */
+.cost-ask{gap:12px;margin:16px 0 2px;padding:15px 15px 14px;border-radius:18px}
+.ca-tag{margin-bottom:8px;padding:4px 11px 4px 8px;font-size:calc(13px*min(var(--ts,1),1.4))}
+.ca-text strong{font-size:calc(19px*min(var(--ts,1),1.35))}
+.ca-text span{margin-top:3px;font-size:calc(14.5px*min(var(--ts,1),1.4))}
+.ca-btns{grid-template-columns:1fr 1fr;margin-top:0}
+.ca-btns a{min-height:48px;padding:6px 4px;border-radius:12px;font-size:calc(15.5px*min(var(--ts,1),1.35))}
+html[data-text-scale] .ca-btns{grid-template-columns:1fr}
