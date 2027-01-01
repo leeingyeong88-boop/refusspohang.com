@@ -758,7 +758,7 @@
       var play = document.createElement("span");
       play.className = "mv-play";
       play.setAttribute("aria-hidden", "true");
-      play.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5.2v13.6a.8.8 0 0 0 1.220.68l11-6.800a.8.8 0 0 0 0-1.360l-11-6.800A.8.8 0 0 0 8 5.200z\"/></svg>";
+      play.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5.2v13.6a.8.8 0 0 0 1.220.68l11-6.800a.8.8 0 0 0 0-1.360l-11-6.800A.8.8 0 0 0 8 5.200z\"/></svg><span>영상 보기</span>";
       thumb.appendChild(play);
 
       var body = document.createElement("span");
