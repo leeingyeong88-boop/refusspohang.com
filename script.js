@@ -751,17 +751,15 @@
       img.loading = "lazy";
       img.decoding = "async";
       thumb.appendChild(img);
-      if (isClip) {
-        var chip = document.createElement("span");
-        chip.className = "mv-chip";
-        chip.textContent = "관리 전";
-        thumb.appendChild(chip);
-        var play = document.createElement("span");
-        play.className = "mv-play";
-        play.setAttribute("aria-hidden", "true");
-        play.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5.2v13.6a.8.8 0 0 0 1.220.68l11-6.800a.8.8 0 0 0 0-1.360l-11-6.800A.8.8 0 0 0 8 5.200z\"/></svg>";
-        thumb.appendChild(play);
-      }
+      var chip = document.createElement("span");
+      chip.className = "mv-chip";
+      chip.textContent = isClip ? "관리 전" : "유튜브";
+      thumb.appendChild(chip);
+      var play = document.createElement("span");
+      play.className = "mv-play";
+      play.setAttribute("aria-hidden", "true");
+      play.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5.2v13.6a.8.8 0 0 0 1.220.68l11-6.800a.8.8 0 0 0 0-1.360l-11-6.800A.8.8 0 0 0 8 5.200z\"/></svg>";
+      thumb.appendChild(play);
 
       var body = document.createElement("span");
       body.className = "mv-body";
