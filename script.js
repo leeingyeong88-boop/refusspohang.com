@@ -142,7 +142,7 @@
   var PHOTO_MENUS = {
     ingrown: {
       title: "내성발톱",
-      desc: "발톱이 말린 정도와 눌리는 부위를 확인한 뒤, 관리 비용과 전·후 사진, 영상, 후기를 아래로 내려 확인해 보세요.",
+      desc: "발톱이 말린 정도와 눌리는 부위를 확인한 뒤, 관리 비용과 영상, 전·후 사진, 후기를 아래로 내려 확인해 보세요.",
       file: "ba-ingrown",
       count: 8,
       price: {
@@ -251,19 +251,18 @@
     ingrown: [
       {
         type: "clip",
-        badge: "세로형 클립 · 짧게 보는 관리 과정",
-        title: "CASE 01 · 파고드는 내성발톱 · 총 7회 관리",
-        desc: "관리 전 → 회차별 기록 → 관리 후 · 세로형 클립 (무음 재생)",
+        title: "파고드는 내성발톱",
         src: "assets/records/case-01.mp4",
         poster: "assets/records/case-01-poster.jpg",
+        cover: "assets/records/case-01-before.jpg",
+        ask: "7회 관리 후, 어떻게 달라졌을까요?",
         recordTitle: "CASE 01 · 파고드는 내성발톱 · 7회 관리",
-        recordDesc: "총 7회 관리 · 약 6개월 소요"
+        recordDesc: "총 7회 관리 · 약 6개월 소요",
+        time: "7회 관리 · 약 6개월"
       },
       {
         type: "youtube",
-        badge: "유튜브 · 자세히 보는 관리 과정",
         title: "남편의 사랑이 만든 변화! 15년 내성발톱 관리 이야기",
-        desc: "가로형 영상 · 카드를 누르면 YouTube에서 바로 열립니다.",
         id: "pR4a5sIGcVU",
         thumb: "assets/media/yt-02.jpg",
         thumbAlt: "15년간 파고든 내성발톱 관리 이야기 유튜브 썸네일"
@@ -272,29 +271,29 @@
     scaling: [
       {
         type: "clip",
-        badge: "세로형 클립 · 짧게 보는 관리 과정",
-        title: "CASE 02 · 변형된 엄지발톱 · 총 8회 관리",
-        desc: "관리 전 → 회차별 기록 → 관리 후 · 세로형 클립 (무음 재생)",
+        title: "변형된 엄지발톱",
         src: "assets/records/case-02.mp4",
         poster: "assets/records/case-02-poster.jpg",
+        cover: "assets/records/case-02-before.jpg",
+        ask: "8회 관리 후, 어떻게 달라졌을까요?",
         recordTitle: "CASE 02 · 변형된 엄지발톱 · 8회 관리",
-        recordDesc: "총 8회 관리 · 약 8개월 소요"
+        recordDesc: "총 8회 관리 · 약 8개월 소요",
+        time: "8회 관리 · 약 8개월"
       },
       {
         type: "clip",
-        badge: "세로형 클립 · 짧게 보는 관리 과정",
-        title: "CASE 03 · 두꺼워진 엄지발톱 · 총 11회 관리",
-        desc: "관리 전 → 회차별 기록 → 관리 후 · 세로형 클립 (무음 재생)",
+        title: "두꺼워진 엄지발톱",
         src: "assets/records/case-03.mp4",
         poster: "assets/records/case-03-poster.jpg",
+        cover: "assets/records/case-03-before.jpg",
+        ask: "11회 관리 후, 어떻게 달라졌을까요?",
         recordTitle: "CASE 03 · 두꺼워진 엄지발톱 · 11회 관리",
-        recordDesc: "총 11회 관리 · 약 10개월 소요"
+        recordDesc: "총 11회 관리 · 약 10개월 소요",
+        time: "11회 관리 · 약 10개월"
       },
       {
         type: "youtube",
-        badge: "유튜브 · 자세히 보는 관리 과정",
         title: "발톱 속 모래의 정체! 맨발 걷기의 예상치 못한 결과",
-        desc: "가로형 영상 · 카드를 누르면 YouTube에서 바로 열립니다.",
         id: "nEIWhgkfZQw",
         thumb: "assets/media/yt-01.jpg",
         thumbAlt: "맨발 걷기 후 발톱 밑 모래 관리 안내 유튜브 썸네일"
@@ -688,6 +687,13 @@
     if (!modalVideos) return;
     modalVideos.innerHTML = "";
     var items = MENU_VIDEOS[key] || [];
+    /* 영상이 있는 항목은 영상 → 사진, 없는 항목은 사진 → 영상 안내 순서 */
+    var first = items.length ? "video" : "photo", second = items.length ? "photo" : "video";
+    menuOrder = ["cost", first, second, "review"];
+    menuPanels[second].before(menuPanels[first]);
+    var tabOf = function (n) { return photoModal.querySelector('[data-menu-jump="' + n + '"]'); };
+    tabOf(second).before(tabOf(first));
+    modalVideos.classList.toggle("has-two", items.filter(function (v) { return v.type === "clip"; }).length > 1);
     if (!items.length) {
       var empty = document.createElement("div");
       empty.className = "mv-empty";
@@ -740,35 +746,50 @@
       var thumb = document.createElement("span");
       thumb.className = "mv-thumb";
       var img = document.createElement("img");
-      img.src = isClip ? item.poster : item.thumb;
+      img.src = isClip ? item.cover : item.thumb;
       img.alt = isClip ? item.title : (item.thumbAlt || item.title);
       img.loading = "lazy";
       img.decoding = "async";
       thumb.appendChild(img);
+      if (isClip) {
+        var chip = document.createElement("span");
+        chip.className = "mv-chip";
+        chip.textContent = "관리 전";
+        thumb.appendChild(chip);
+        var play = document.createElement("span");
+        play.className = "mv-play";
+        play.setAttribute("aria-hidden", "true");
+        play.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5.2v13.6a.8.8 0 0 0 1.220.68l11-6.800a.8.8 0 0 0 0-1.360l-11-6.800A.8.8 0 0 0 8 5.200z\"/></svg>";
+        thumb.appendChild(play);
+      }
 
       var body = document.createElement("span");
       body.className = "mv-body";
-      var badge = document.createElement("span");
-      badge.className = "mv-badge";
-      badge.textContent = item.badge;
       var title = document.createElement("span");
       title.className = "mv-title";
       title.textContent = item.title;
-      var desc = document.createElement("span");
-      desc.className = "mv-desc";
-      desc.textContent = item.desc;
       var cta = document.createElement("span");
       cta.className = "mv-cta";
-      if (isClip) {
-        cta.innerHTML = "<span class=\"mv-cta-icon\" aria-hidden=\"true\">▶</span> 영상 보기";
-      } else {
-        cta.innerHTML = "<span class=\"mv-cta-icon\" aria-hidden=\"true\">▶</span> YouTube에서 보기 <span class=\"mv-cta-ext\" aria-hidden=\"true\">↗</span>";
-      }
+      cta.innerHTML = "<span class=\"mv-cta-icon\" aria-hidden=\"true\">▶</span> YouTube에서 보기 <span class=\"mv-cta-ext\" aria-hidden=\"true\">↗</span>";
 
-      body.appendChild(badge);
-      body.appendChild(title);
-      body.appendChild(desc);
-      body.appendChild(cta);
+      if (isClip) {
+        var ask = document.createElement("span");
+        ask.className = "mv-ask";
+        ask.textContent = item.ask;
+        body.appendChild(ask);
+        var sub = document.createElement("span");
+        sub.className = "mv-sub";
+        var subName = document.createElement("span");
+        subName.textContent = item.title;
+        var subTime = document.createElement("span");
+        subTime.textContent = item.time;
+        sub.appendChild(subName);
+        sub.appendChild(subTime);
+        body.appendChild(sub);
+      } else {
+        body.appendChild(title);
+      }
+      if (!isClip) body.appendChild(cta);
       card.appendChild(thumb);
       card.appendChild(body);
 
