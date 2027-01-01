@@ -395,7 +395,7 @@
     photo: "https://m.place.naver.com/nailshop/1181772952/photo",
     blog: "https://blog.naver.com/refusspohang",
     youtube: "https://www.youtube.com/channel/UCMoN0Ltpffxny6Sg2Jbj-cw",
-    kakao: "http://pf.kakao.com/_gGjxks/chat",
+    kakao: "https://pf.kakao.com/_gGjxks/chat",
     tel: "tel:01021458119",
     sms: "sms:01021458119",
     /* 네이버 톡톡: 포항시청점 네이버 플레이스 공개 페이지의 '문의' 버튼에서 확인한 실제 톡톡 주소입니다. */
