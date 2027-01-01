@@ -125,3 +125,7 @@ html[data-text-scale] .mobile-book-3 a,html[data-text-scale="xl"] .mobile-book-3
 .ask-steps strong{font-size:calc(19px*min(var(--ts,1),1.3))}
 .ask-steps span{font-size:calc(16px*min(var(--ts,1),1.3))}
 }
+/* 매일 영업 안내 */
+.open-daily{margin-top:16px;padding-left:14px;border-left:3px solid #7B142B;line-height:1.45}
+.open-daily strong{display:block;color:#7B142B;font-weight:800;font-size:calc(17px*min(var(--ts,1),1.3));letter-spacing:-.03em;word-break:keep-all}
+.open-daily span{display:block;margin-top:2px;color:var(--muted);font-size:calc(15px*min(var(--ts,1),1.3))}
