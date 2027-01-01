@@ -87,9 +87,9 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">포항시청점 · 독일식 발 관리</p>
-          <h1 id="hero-title"><span class="h1-line">발톱 하나로 달라지는 걸음,</span> <span class="h1-line">포항 발 관리<span class="dot">.</span></span></h1>
-          <p class="hero-sub">내성발톱·발톱 스케일링·각질·맞춤 인솔·출장 방문까지,<br>독일식 포도로지로 관리하는 포항 문제성 발 관리 전문점.</p>
+          <p class="eyebrow">발톱 하나로 달라지는 걸음</p>
+          <h1 id="hero-title"><span class="h1-line">포항 내성발톱·두꺼운 발톱·</span> <span class="h1-line">발 각질 관리<span class="dot">.</span></span></h1>
+          <p class="hero-sub">발 상태를 먼저 살펴보고, 비용을 안내한 뒤 관리합니다.<br>부모님 발 사진만 보내주셔도 상담해 드려요.</p>
         </div>
         <div class="hero-visual">
           <!-- 히어로 슬라이드쇼: 실제 매장 사진 4장 · 3초 자동 크로스페이드(0.85s) · 하단 점 인디케이터로 직접 전환 -->
@@ -158,6 +158,40 @@
       </div>
     </section>
 
+    <!-- ───────────── 실제 방문 후기 3개 (네이버 방문자 후기 원문 그대로) ───────────── -->
+    <section class="voices" id="voices" aria-labelledby="voices-title">
+      <div class="voices-in">
+        <h2 id="voices-title">다녀가신 분들의 이야기</h2>
+        <ul class="voices-list" tabindex="0" aria-label="방문 후기 3개">
+          <li><strong>내성발톱</strong><p>매번 내성발톱 때문에 신경쓰이고, 아팠는데 안아프게 관리해주시고, 유의사항까지 친절히 설명해주셔서 좋았습니다!</p><small>네이버 방문자 · 2024.06 · 2번째 방문</small></li>
+          <li><strong>발 각질</strong><p>출산후 발이 건조해지고 각질이 많이 생겨 방문하게 되었습니다 관리도 꼼꼼히 잘해주시고 관리후 상담도 친절히 잘해주셨습니다 첫번째 방문인데 만족스러워서 재방문 의사 있습니다</p><small>네이버 방문자 · 2024.12 · 1번째 방문</small></li>
+          <li><strong>맞춤 인솔</strong><p>안전화 신는데 발이 아파서 알아보니 맞춤으로 깔창을 만들 수 있더라고요. 발에 대해서 상담도 자세하게 해주시고 좋았습니다.</p><small>네이버 방문자 · 2022.10 · 1번째 방문</small></li>
+        </ul>
+        <a class="voices-more" href="https://m.place.naver.com/nailshop/1181772952/review/visitor" target="_blank" rel="noopener">네이버에서 후기 더 보기 ↗</a>
+      </div>
+    </section>
+
+    <!-- ───────────── 상담 / 예약 고르기 ───────────── -->
+    <section class="choose" id="choose" aria-labelledby="choose-title">
+      <div class="choose-in">
+        <h2 id="choose-title">어떻게 시작하면 좋을까요?</h2>
+        <div class="choose-grid">
+          <div class="choose-item">
+            <h3>처음이거나 비용이 궁금하시면</h3>
+            <p>발 사진 2장(위·옆)과 불편한 곳만 보내주세요. 예상 비용을 안내해 드립니다.</p>
+            <div class="choose-btns"><a class="btn choose-kakao" href="http://pf.kakao.com/_gGjxks/chat" target="_blank" rel="noopener">카톡 사진 상담</a><a class="btn btn-outline" href="tel:01021458119">전화 상담</a></div>
+            <small>관리 중에는 답장이 늦을 수 있어요. 보내주신 순서대로 답장드리겠습니다.</small>
+          </div>
+          <div class="choose-item">
+            <h3>받을 관리를 정하셨다면</h3>
+            <p>원하는 날짜와 시간을 골라 바로 예약하세요.</p>
+            <div class="choose-btns"><a class="btn btn-primary" href="https://m.booking.naver.com/booking/13/bizes/659264" target="_blank" rel="noopener">네이버 예약</a></div>
+            <small>예약금 20,000원은 관리 비용에서 빼드려요. 전날까지 취소하면 전액 환불되고, 당일 취소는 환불되지 않아요.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ───────────── 4. 요양원 출장 방문 (상단 요약 카드 1장) ─────────────
          메인에는 사진 · 문구 · 버튼만 두고, 상세 조건은 #senior-modal 팝업에서 보여줍니다. -->
     <section class="section senior-card-section" id="senior" aria-labelledby="senior-title">
@@ -173,6 +207,7 @@
             <ul class="senior-card-checks" aria-label="출장 방문 요약">
               <li><span class="senior-check" aria-hidden="true">✓</span>포항 지역 1인부터 방문 가능</li>
               <li><span class="senior-check" aria-hidden="true">✓</span>타지역 3인 이상 · 별도 출장비 없이 매장과 동일 비용</li>
+              <li class="senior-no"><span class="senior-check" aria-hidden="true">!</span>개인 가정·요양병원 방문은 어렵습니다</li>
             </ul>
             <button class="btn btn-primary senior-card-btn" type="button" data-senior-open aria-haspopup="dialog" aria-controls="senior-modal">출장 방문 자세히 보기 <span class="senior-card-arrow" aria-hidden="true">›</span></button>
           </div>
@@ -292,6 +327,7 @@
             <div>
               <p class="callout-title">사진으로 미리 상담받아 보세요</p>
               <p class="callout-text">간단한 사전 상담 및 예상 가격 안내는 전화 또는 카카오톡 사진 상담으로 가능합니다.</p>
+              <p class="callout-text">관리 중에는 답장이 늦을 수 있어요. 보내주신 순서대로 답장드리겠습니다.</p>
             </div>
             <figure class="consult-guide-fig" style="margin: 0;">
               <img src="assets/photo-consult-guide.jpg?v=2" alt="1. 발 사진 찍기, 2. 카톡·문자 전송, 3. 예상 비용 안내" width="1170" height="450" loading="lazy" decoding="async">
@@ -326,7 +362,7 @@
             </figure>
           </div>
           <div class="director-body">
-            <h3 class="director-lead">발을 맡기기 전, 관리사를 먼저 만나보세요.</h3>
+            <h3 class="director-lead">충분히 듣고, 비용을 먼저 설명한 뒤 시작합니다.</h3>
             <p class="director-quote">오랫동안 고민해 온 발의 불편함을 편하게 이야기하실 수 있도록 충분히 듣고 살핍니다. 발 상태와 생활습관을 함께 확인하고, 필요한 관리의 범위와 비용을 설명한 후 진행합니다.</p>
             <p class="director-sign">레푸스 포항시청점 대표원장 이서하</p>
 
@@ -413,7 +449,9 @@
               <span class="broadcast-cta">YouTube에서 보기 ↗</span>
             </div>
           </a>
-
+        </div>
+        <details class="media-more"><summary>방송·소개 영상 3개 더 보기</summary>
+        <div class="broadcast-grid">
           <a class="broadcast-card" href="https://youtu.be/Zd-AGa1wsgA" target="_blank" rel="noopener">
             <div class="broadcast-thumb">
               <img src="assets/media/broadcast-01-yonhap-hd.jpg" alt="연합뉴스TV 찾아라 성공레시피 레푸스편 방송" loading="lazy" decoding="async">
@@ -452,7 +490,8 @@
               <span class="broadcast-cta">YouTube에서 보기 ↗</span>
             </div>
           </a>
-        </div>
+        </div></details>
+        
       </div>
     </section>
 
@@ -504,6 +543,7 @@
             <div class="faq-a" id="faq-2" role="region" aria-labelledby="faq-2-btn" hidden>
               <p>발톱이 말린 정도와 눌리는 부위에 따라 포도픽스, 스트립, 콤비패드, 3TO 중 알맞은 방법을 안내합니다. 내성발톱 관리는 발톱 1개 기준이며 기본 발톱 정리가 포함됩니다.</p>
               <p>관리 방법별 비용은 포도픽스 80,000원 · 스트립 90,000원 · 콤비패드 100,000원 · 3TO 최초 관리(새 제품) 160,000원 · 3TO 재관리 90,000원입니다. 3TO 재관리는 90,000원이며, 새 제품을 사용하는 경우 다시 160,000원입니다. 상태에 따라 달라질 수 있어 관리 전에 다시 안내드립니다.</p>
+              <p>보통 3~4주 간격으로 관리합니다. 발 상태에 따라 더 빨라지거나 늦어질 수 있어요.</p>
             </div>
           </div>
 
@@ -708,8 +748,10 @@
   </footer>
 
   <!-- ───────────── 모바일 하단 고정 예약 버튼 ───────────── -->
-  <div class="mobile-book">
-    <a href="https://m.booking.naver.com/booking/13/bizes/659264" target="_blank" rel="noopener">네이버 예약</a>
+  <div class="mobile-book mobile-book-3">
+    <a class="mb-tel" href="tel:01021458119"><svg class="btn-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg><span>전화 상담</span></a>
+    <a class="mb-kakao" href="http://pf.kakao.com/_gGjxks/chat" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.88 5.37 4.71 6.79-.21.77-.76 2.8-.87 3.24-.14.55.2.54.42.39.17-.12 2.75-1.87 3.86-2.62.61.09 1.24.13 1.88.13 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg><span>카톡 사진 상담</span></a>
+    <a class="mb-naver" href="https://m.booking.naver.com/booking/13/bizes/659264" target="_blank" rel="noopener"><b aria-hidden="true">N</b><span>네이버 예약</span></a>
   </div>
 
   <!-- ───────────── 메뉴 상세 모달 (4개 섹션 세로 연속 스크롤: 관리·비용 / 전후 사진 / 관리 영상 / 관리 후기) ─────────────
