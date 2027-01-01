@@ -545,32 +545,48 @@ button.hero-dot:focus-visible {
   object-fit: cover;
   pointer-events: none;
 }
+/* 카드 하단 바디: 사진 아래 버건디 입체 버튼(가격 보기 →) */
+.quick-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 9px 11px;
+  background: #fff;
+}
 .quick-card-cta {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   width: 100%;
-  padding: 9px 6px;
-  background: #fff;
-  border-top: 1px solid rgba(176, 28, 52, 0.10);
-  color: var(--red);
-  font-size: clamp(calc(11.5px * var(--ts, 1)), calc(3.1vw * var(--ts, 1)), calc(13.5px * var(--ts, 1)));
+  min-height: 46px;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #C6213B 0%, #B01C34 55%, #96152B 100%);
+  color: #fff;
+  font-size: clamp(calc(12.5px * var(--ts, 1)), calc(3.6vw * var(--ts, 1)), calc(14.5px * var(--ts, 1)));
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   line-height: 1.2;
   white-space: nowrap;
+  box-shadow: 0 4px 0 #781022, 0 8px 14px rgba(176, 28, 52, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
 }
+.quick-card-cta > span { min-width: 0; }
 .quick-cta-arrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
+  flex: none;
+  width: 21px;
+  height: 21px;
   border-radius: 999px;
-  background: var(--red);
+  background: rgba(255, 255, 255, 0.2);
   color: #fff;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 900;
   line-height: 1;
 }
@@ -579,9 +595,16 @@ button.hero-dot:focus-visible {
   border-color: rgba(176, 28, 52, 0.45);
   box-shadow: 0 6px 0 rgba(176, 28, 52, 0.16), 0 14px 26px rgba(26, 25, 24, 0.18);
 }
+.quick-card:hover .quick-card-cta {
+  background: linear-gradient(180deg, #D02643 0%, #B91D37 55%, #9C172D 100%);
+}
 .quick-card:active {
   transform: translateY(3px);
   box-shadow: 0 1px 0 rgba(176, 28, 52, 0.14), 0 4px 10px rgba(26, 25, 24, 0.14);
+}
+.quick-card:active .quick-card-cta {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #781022, 0 3px 6px rgba(176, 28, 52, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .quick-links {
@@ -4305,8 +4328,9 @@ button:focus-visible {
   .quick-sub { margin-top: 8px; font-size: calc(15px * var(--ts, 1)); }
   .quick-grid { margin-top: 16px; gap: 10px; }
   .quick-card { border-radius: 14px; box-shadow: 0 4px 0 rgba(176, 28, 52, 0.12), 0 8px 16px rgba(26, 25, 24, 0.12); }
-  .quick-card-cta { padding: 10px 4px; font-size: clamp(calc(12.8px * var(--ts, 1)), calc(3.6vw * var(--ts, 1)), calc(14px * var(--ts, 1))); gap: 3px; }
-  .quick-cta-arrow { width: 19px; height: 19px; font-size: 11.5px; }
+  .quick-card-body { padding: 9px 8px 10px; }
+  .quick-card-cta { padding: 10px 8px; font-size: clamp(calc(12.5px * var(--ts, 1)), calc(3.6vw * var(--ts, 1)), calc(14px * var(--ts, 1))); gap: 5px; }
+  .quick-cta-arrow { width: 20px; height: 20px; font-size: 12px; }
   .quick-links { margin-top: 16px; font-size: calc(15.5px * var(--ts, 1)); gap: 10px; }
 
   /* 모달 가격표: 모바일 컴팩트 */
@@ -4815,17 +4839,17 @@ html[data-text-scale] .detail-rows {
 
 /* 빠른 메뉴 카드 */
 html[data-text-scale] .quick-grid { gap: 14px; }
+html[data-text-scale] .quick-card-body { padding: 14px 12px 16px; }
 html[data-text-scale] .quick-card-cta {
-  display: block;
-  padding: 12px 8px;
+  gap: 4px 10px;
+  min-height: 0;
+  padding: 14px 12px;
   line-height: 1.25;
 }
 html[data-text-scale] .quick-cta-arrow {
   width: 30px;
   height: 30px;
   font-size: 20px;
-  margin-left: 4px;
-  vertical-align: middle;
 }
 html[data-text-scale="xl"] .quick-cta-arrow { width: 40px; height: 40px; font-size: 28px; }
 html[data-text-scale] .quick-links { flex-wrap: wrap; gap: 4px 12px; }
