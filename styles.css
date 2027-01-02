@@ -545,6 +545,39 @@ button.hero-dot:focus-visible {
   object-fit: cover;
   pointer-events: none;
 }
+/* 시안 3: 사진 아래 제목 띠(화이트·소프트 크림 바탕 + 차콜 글씨 + 얇은 구분선) */
+.quick-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 9px 6px 8px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF6EF 100%);
+  border-bottom: 1px solid #ECE3D9;
+  color: #231E1D;
+  font-size: clamp(calc(14.5px * var(--ts, 1)), calc(3.9vw * var(--ts, 1)), calc(17px * var(--ts, 1)));
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-align: center;
+}
+/* 사진은 이미지에 박혀 있던 버건디 제목 띠(y=372~509)를 잘라내고 696×372 영역만 보여 줍니다 */
+.quick-card-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 696 / 372;
+  overflow: hidden;
+  background: #EFE7DD;
+}
+.quick-card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
 /* 카드 하단 바디: 사진 아래 버건디 입체 버튼(가격 보기 →) */
 .quick-card-body {
   display: flex;
@@ -4840,6 +4873,7 @@ html[data-text-scale] .detail-rows {
 /* 빠른 메뉴 카드 */
 html[data-text-scale] .quick-grid { gap: 14px; }
 html[data-text-scale] .quick-card-body { padding: 14px 12px 16px; }
+html[data-text-scale] .quick-card-title { padding: 14px 12px; }
 html[data-text-scale] .quick-card-cta {
   gap: 4px 10px;
   min-height: 0;
